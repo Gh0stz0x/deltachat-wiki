@@ -1,58 +1,92 @@
-// Run with bun scripts/update-client-stars.ts using an authenticated GitHub CLI.
+// Run with Bun and an authenticated GitHub CLI. No package install required.
 import type { Client } from '../src/lib/clients';
-import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
+const run = promisify(execFile);
 const directory = new URL('../src/lib/clients/', import.meta.url);
-const clients: Client[] = readdirSync(directory)
+const clients: Client[] = readdirSync(directory).sort()
 	.filter(file => file.endsWith('.json'))
 	.map(file => JSON.parse(readFileSync(new URL(file, directory), 'utf8')));
-
-const repos = [...new Set(clients.flatMap(({ source }) => {
+const wiki = 'themadorg/deltachat-wiki';
+const projects = clients.map(({ slug, source }) => {
 	const url = new URL(source);
-	return url.hostname === 'github.com' ? [url.pathname.split('/').slice(1, 3).join('/')] : [];
-}))];
-
-const fields = repos.map((repo, index) => {
-	const [owner, name] = repo.split('/');
-	return `repo${index}: repository(owner: "${owner}", name: "${name}") { stargazerCount pushedAt defaultBranchRef { target { ... on Commit { committedDate } } } latestRelease { publishedAt } }`;
+	const [, owner, name, type, ...rest] = url.pathname.split('/');
+	return { slug, host: url.hostname, repo: owner + '/' + name, branch: type === 'tree' ? rest.join('/') : '' };
 });
-const { data } = JSON.parse(execFileSync('gh', [
-	'api', 'graphql', '-f', `query=query { ${fields.join('\n')} }`
-], { encoding: 'utf8' }));
 
-const stars = Object.fromEntries(repos.map((repo, index) => [repo, data[`repo${index}`].stargazerCount]));
-const activity: Record<string, { pushed: string; committed?: string; released?: string; stars?: number }> = {};
-for (const client of clients) {
-	const url = new URL(client.source);
-	const [, owner, repo, type, branch] = url.pathname.split('/');
-	if (url.hostname === 'github.com') {
-		const project = data[`repo${repos.indexOf(owner + '/' + repo)}`];
-		// Lite shares ArcaneChat's repository, but only its own branch reflects its activity.
-		if (type === 'tree') {
-			const pushed = execFileSync('gh', ['api', `repos/${owner}/${repo}/commits/${branch}`,
-				'--jq', '.commit.committer.date'], { encoding: 'utf8' }).trim();
-			activity[client.slug] = { pushed, committed: pushed };
-		} else {
-			activity[client.slug] = {
-				pushed: project.pushedAt,
-				committed: project.defaultBranchRef?.target.committedDate,
-				released: project.latestRelease?.publishedAt,
-				stars: project.stargazerCount
-			};
-		}
-	} else if (url.hostname === 'codeberg.org') {
-		const get = (path: string) => JSON.parse(execFileSync('curl', ['-fsSL',
-			`https://codeberg.org/api/v1/repos/${owner}/${repo}${path}`], { encoding: 'utf8' }));
-		const committed = get('/commits?limit=1')[0].commit.committer.date;
-		activity[client.slug] = {
-			pushed: committed, committed,
-			released: get('/releases/latest').published_at,
-			stars: get('').stars_count
-		};
-	} else if (client.lastCommit) {
-		activity[client.slug] = { pushed: client.lastCommit, committed: client.lastCommit };
+async function github() {
+	const repos = [...new Set([wiki, ...projects.filter(p => p.host === 'github.com').map(p => p.repo)])];
+	const fields = repos.map((repo, i) => {
+		const [owner, name] = repo.split('/');
+		const refs = projects.filter(p => p.repo === repo && p.branch).map(p =>
+			`branch: ref(qualifiedName: ${JSON.stringify('refs/heads/' + p.branch)}) { target { ... on Commit { oid committedDate } } }`);
+		return `repo${i}: repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)}) {
+			stargazerCount pushedAt latestRelease { publishedAt }
+			defaultBranchRef { target { ... on Commit { oid committedDate messageHeadline } } }
+			${refs.join('\n')}
+		}`;
+	});
+	const { stdout } = await run('gh', ['api', 'graphql', '-f', `query=query { ${fields.join('\n')} }`]);
+	const { data } = JSON.parse(stdout);
+	return Object.fromEntries(repos.map((repo, i) => [repo, data['repo' + i]]));
+}
+
+async function codeberg(repo: string) {
+	async function get(path: string) {
+		const response = await fetch('https://codeberg.org/api/v1/repos/' + repo + path, {
+			signal: AbortSignal.timeout(15000), headers: { 'User-Agent': 'deltachat.wiki daily stats' }
+		});
+		if (response.status === 404 && path === '/releases/latest') return null;
+		if (!response.ok) throw Error(`Codeberg ${repo}${path}: ${response.status}`);
+		return response.json();
+	}
+	const [info, [head], release] = await Promise.all([get(''), get('/commits?limit=1'), get('/releases/latest')]);
+	const committed = head.commit.committer.date;
+	return { pushed: committed, committed, sha: head.sha, released: release?.published_at, stars: info.stars_count };
+}
+
+async function sourcehut(repo: string) {
+	const dir = mkdtempSync(join(tmpdir(), 'wiki-stats-'));
+	try {
+		await run('git', ['clone', '--quiet', '--depth=1', '--no-checkout', 'https://git.sr.ht/' + repo, dir]);
+		const { stdout } = await run('git', ['-C', dir, 'log', '-1', '--format=%H %cI']);
+		const [sha, committed] = stdout.trim().split(' ');
+		return { pushed: committed, committed, sha };
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
 	}
 }
-const snapshot = { date: new Date().toISOString().slice(0, 10), stars, activity };
-writeFileSync(new URL('../src/lib/clientStars.json', import.meta.url), JSON.stringify(snapshot, null, 2) + '\n');
+
+const output = new URL('../src/lib/clientStars.json', import.meta.url);
+const githubData = github();
+const entries = await Promise.all(projects.map(async ({ slug, host, repo, branch }) => {
+	if (host === 'codeberg.org') return [slug, await codeberg(repo)];
+	if (host === 'git.sr.ht') return [slug, await sourcehut(repo)];
+	if (host !== 'github.com') throw Error('Unsupported host: ' + host);
+	const project = (await githubData)[repo];
+	const head = (branch ? project.branch : project.defaultBranchRef).target;
+	return [slug, {
+		pushed: branch ? head.committedDate : project.pushedAt,
+		committed: head.committedDate, sha: head.oid,
+		released: branch ? undefined : project.latestRelease?.publishedAt,
+		stars: branch ? undefined : project.stargazerCount
+	}];
+}));
+const data = await githubData;
+const stars = Object.fromEntries(Object.keys(data).map(repo => [repo, data[repo].stargazerCount]));
+const head = data[wiki].defaultBranchRef.target;
+// A stats-only push must not trigger another change on the next run.
+const previous = JSON.parse(readFileSync(output, 'utf8'));
+const revision = head.messageHeadline === 'chore(stats): refresh project activity' && previous.wiki
+	? previous.wiki : { sha: head.oid, committed: head.committedDate };
+const snapshot = {
+	date: new Date().toISOString().slice(0, 10),
+	wiki: { sha: revision.sha, committed: revision.committed, stars: stars[wiki] },
+	stars, activity: Object.fromEntries(entries)
+};
+writeFileSync(output, JSON.stringify(snapshot, null, 2) + '\n');
+console.log(`Updated ${entries.length} clients and ${wiki} in ${Math.round(performance.now())} ms`);

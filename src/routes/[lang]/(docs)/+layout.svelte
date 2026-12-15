@@ -23,13 +23,14 @@
     import { zen } from "$lib/zen.svelte";
     import { onMount } from "svelte";
     import { config } from "../../../config";
+    import snapshot from "$lib/clientStars.json";
     import Logo from "$lib/components/Logo.svelte";
 
     let { children } = $props();
     const i18n = getI18n();
 
     // Last verified count for offline visits and GitHub rate limits.
-    let wikiStars = $state(16);
+    let wikiStars = $state(snapshot.wiki.stars);
     onMount(() => {
         const controller = new AbortController();
         const repo = new URL(config.wiki.github).pathname;
