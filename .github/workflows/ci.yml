@@ -18,11 +18,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: 1.4.2
       - run: python3 -m unittest discover -s scripts -p 'test_*.py'
@@ -32,7 +32,8 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun --bun run check
       - run: bun --bun run build:xdc
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           name: build-output
           path: |
@@ -49,10 +50,10 @@ jobs:
     outputs:
       sha: ${{ steps.publish.outputs.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: build-output
       - name: Publish stable release
@@ -88,63 +89,44 @@ jobs:
 
   deploy:
     needs: [build, release]
+    # PRs only run checks. The production environment also allows only main.
     if: >-
-      always() && !cancelled() && needs.build.result == 'success' &&
-      (needs.release.result == 'skipped' || needs.release.outputs.sha != '') &&
-      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+      always() && !cancelled() && github.ref == 'refs/heads/main' &&
+      needs.build.result == 'success' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && needs.release.result == 'success' && needs.release.outputs.sha != ''))
     runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://deltachat.wiki
     permissions:
       contents: read
-      pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: ${{ github.event.pull_request.base.sha || github.sha }}
           persist-credentials: false
-      - uses: oven-sh/setup-bun@v2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /bun.lock
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: 1.4.2
       - run: bun install --frozen-lockfile --ignore-scripts
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: build-output
-      - name: Check Cloudflare Pages access
+          path: output
+      - name: Check production revision
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          bun -e '
-            const token = process.env.CLOUDFLARE_API_TOKEN?.trim();
-            const account = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
-            if (!token || !account) throw Error("Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN in Actions secrets");
-            const response = await fetch("https://api.cloudflare.com/client/v4/accounts/" + encodeURIComponent(account) + "/pages/projects/deltachat-wiki", {
-              headers: { Authorization: "Bearer " + token }
-            });
-            if (!response.ok) throw Error("Cloudflare Pages HTTP " + response.status + ". Check the account ID and token with Pages Edit access to deltachat-wiki.");
-          '
-      - name: Deploy to Cloudflare Pages
-        id: deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          BRANCH: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || github.ref_name }}
-          SHA: ${{ needs.release.outputs.sha || github.event.pull_request.head.sha || github.sha }}
           GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.release.outputs.sha || github.sha }}
         run: |
-          set -euo pipefail
-          if [[ "$BRANCH" == main && "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$SHA" ]]; then
-            echo "Skipping superseded production build."
-            exit 0
-          fi
-          bun --bun run wrangler pages deploy build --project-name deltachat-wiki --branch "$BRANCH" --commit-hash "$SHA" | tee "$RUNNER_TEMP/pages.log"
-          if [[ "$BRANCH" == pr-* ]]; then
-            url=$(grep -Eo 'https://[a-z0-9-]+\.deltachat-wiki\.pages\.dev' "$RUNNER_TEMP/pages.log" | head -1)
-            comments="repos/$GITHUB_REPOSITORY/issues/${BRANCH#pr-}/comments"
-            id=$(gh api "$comments" --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- wiki-preview -->")))] | first | .id // empty')
-            body="<!-- wiki-preview --> Preview deployed! $url"
-            if [[ -n "$id" ]]; then
-              gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" --silent
-            else
-              gh api -X POST "$comments" -f body="$body" --silent
-            fi
-          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$SHA"
+          test -f output/build/en.html
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SHA: ${{ needs.release.outputs.sha || github.sha }}
+        run: bun --bun ./node_modules/wrangler/bin/wrangler.js pages deploy output/build --project-name deltachat-wiki --branch main --commit-hash "$SHA"
