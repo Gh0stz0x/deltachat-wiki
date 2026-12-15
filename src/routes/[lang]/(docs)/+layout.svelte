@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { browser } from "$app/environment";
     import { page } from "$app/state";
     import { beforeNavigate, goto, onNavigate } from "$app/navigation";
     import { getI18n } from "$lib/i18n.svelte";
@@ -99,13 +100,10 @@
 
     let currentSlug = $derived(page.params.client ? "directory/clients/" + page.params.client : page.params.path);
     const isRelay = $derived(currentSlug === "servers/chatmail/overview");
-    const showMailArt = $derived(
-        (isRelay || currentSlug === "servers/madmail/overview") &&
-        !zen.active && !page.url.searchParams.has("markdown")
-    );
     const serverSection = $derived(
-        currentSlug?.startsWith("servers/") && !zen.active && !page.url.searchParams.has("markdown")
+        currentSlug?.startsWith("servers/") && !zen.active && !(browser && page.url.searchParams.has("markdown"))
     );
+    const showMailArt = $derived(serverSection && (isRelay || currentSlug === "servers/madmail/overview"));
     const directory = $derived(currentSlug?.startsWith("directory/"));
 
     let headings = $state<{ id: string; html: string; level: number }[]>([]);
