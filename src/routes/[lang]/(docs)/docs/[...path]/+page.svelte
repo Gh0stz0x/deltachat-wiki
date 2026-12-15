@@ -87,7 +87,11 @@
 	});
 </script>
 
-<SEO title={meta.title || "Docs"} description={meta.description} />
+<SEO
+	title={meta.seoTitle || meta.title || "Docs"}
+	description={meta.description}
+	localizedPath={data.slug === "directory/overview" ? "/docs/directory/overview" : undefined}
+/>
 
 <article class="prose doc-content-article">
 	{#if !isMarkdownMode && isBuildingSection}
@@ -112,12 +116,12 @@
 		{:else}
 			<DocumentSkeleton />
 		{/if}
-	{:else if browser}
+	{:else if browser || data.slug === "directory/overview"}
 		{#key data.lang + "/" + data.slug}
 			<Doc />
 		{/key}
 	{:else}
-		<DocumentSkeleton directory={data.slug === "directory/overview"} />
+		<DocumentSkeleton />
 	{/if}
 
 	{#if !isMarkdownMode && !zen.active && data.slug && data.slug !== "directory/overview"}

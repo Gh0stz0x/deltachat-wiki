@@ -1,6 +1,7 @@
 <script lang="ts">
     import { page } from "$app/state";
     import { getI18n } from "$lib/i18n.svelte";
+    import { supportedLangCodes } from "$lib/languages";
     import { config } from "../../config";
 
     let {
@@ -8,6 +9,7 @@
         description = "",
         ogImage = "/icon-512.png",
         noSuffix = false,
+        localizedPath = undefined as string | undefined,
     } = $props();
 
     const i18n = getI18n();
@@ -53,6 +55,13 @@
     <meta property="twitter:title" content={fullTitle} />
     <meta property="twitter:description" content={metaDescription} />
     <meta property="twitter:image" content={absoluteOgImage} />
+
+    {#if localizedPath}
+        {#each supportedLangCodes as lang}
+            <link rel="alternate" hreflang={lang} href={`https://deltachat.wiki/${lang}${localizedPath}`} />
+        {/each}
+        <link rel="alternate" hreflang="x-default" href={`https://deltachat.wiki/en${localizedPath}`} />
+    {/if}
 
     <!-- Canonical -->
     <link rel="canonical" href={canonicalUrl} />

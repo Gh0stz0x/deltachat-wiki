@@ -1,6 +1,7 @@
 ---
 title: "Clients"
-description: "Compare Delta Chat clients by platform and features."
+seoTitle: "Delta Chat Clients for Desktop, Mobile, and Web"
+description: "Compare official Delta Chat apps and community clients by platform, features, and last update. Find downloads and source code for Android, iOS, Windows, macOS, Linux, and the web."
 order: 100
 ---
 

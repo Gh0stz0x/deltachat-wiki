@@ -1,6 +1,7 @@
 ---
 title: "Clientes"
-description: "Compara clientes de Delta Chat por plataforma y funciones."
+seoTitle: "Clientes de Delta Chat para escritorio, móviles y web"
+description: "Compara las aplicaciones oficiales y los clientes comunitarios de Delta Chat por plataforma, funciones y última actualización. Encuentra descargas y código fuente."
 order: 100
 ---
 
