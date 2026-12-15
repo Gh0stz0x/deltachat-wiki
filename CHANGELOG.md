@@ -1,3 +1,7 @@
+## [1.10.0](https://github.com/themadorg/deltachat-wiki/compare/v1.9.0...v1.10.0) (2026-12-15)
+
+- feat: refine client filters and add AppGallery and Homebrew downloads ([b72ff7e](https://github.com/themadorg/deltachat-wiki/commit/b72ff7e8b99429a9ca96bfbfba06cfe3ef9825be))
+
 ## [1.9.0](https://github.com/themadorg/deltachat-wiki/compare/v1.8.0...v1.9.0) (2026-12-15)
 
 - feat: improve client directory search indexing and metadata ([0b1cfdd](https://github.com/themadorg/deltachat-wiki/commit/0b1cfdd024485043731759155c4b34ad87afa980))
