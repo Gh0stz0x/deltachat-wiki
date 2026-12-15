@@ -1,3 +1,7 @@
+## [1.8.0](https://github.com/themadorg/deltachat-wiki/compare/v1.7.1...v1.8.0) (2026-12-15)
+
+- feat: improve client directory filters and profiles ([3a82f73](https://github.com/themadorg/deltachat-wiki/commit/3a82f73d06712de0588a88b8c281da94389192c9))
+
 ## [1.7.1](https://github.com/themadorg/deltachat-wiki/compare/v1.7.0...v1.7.1) (2026-12-15)
 
 - fix: isolate Cloudflare production deployments from pull requests ([bb2fb31](https://github.com/themadorg/deltachat-wiki/commit/bb2fb319b0f9f94d9f29061ac4c022e3f6dc6d3c))
