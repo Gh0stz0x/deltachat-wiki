@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { ArrowLeft, ArrowUpRight, Download, Globe, Maximize2 } from '@lucide/svelte';
+	import { ArrowLeft, ArrowUpRight, Download, Globe, Maximize2, TriangleAlert } from '@lucide/svelte';
 	import { activity } from '$lib/clientStars.json';
 	import { maintainers } from '$lib/clients';
+	import { isInactiveClient } from '$lib/clientRanking';
 	import { cores } from '$lib/clientCores';
 	import TechnologyList from '$lib/components/TechnologyList.svelte';
 	import GitHubStars from '$lib/components/GitHubStars.svelte';
@@ -16,6 +17,8 @@
 
 	let { data }: PageProps = $props();
 	const client = $derived(data.client);
+	const olderClient = $derived(!!client.lastCommit || isInactiveClient(client)
+		|| client.status === 'archived' || client.status === 'historical');
 	const commits: Record<string, { committed?: string }> = activity;
 	const committed = $derived(commits[client.slug]?.committed);
 	let today = $state(new Date().toISOString().slice(0, 10));
@@ -47,6 +50,9 @@
 	};
 	const host = $derived(hosts[new URL(client.source).hostname]);
 	const i18n = getI18n();
+	const isOpenStore = $derived(client.download?.startsWith('https://open-store.io/') ?? false);
+	const downloadLabel = $derived(isOpenStore
+		? 'OpenStore' : i18n.t(client.appStore ? 'client_all_downloads' : 'client_download'));
 	const core = $derived(cores[client.core]);
 	const specs = ['publisher', 'core', 'requirements', 'packages', 'stack', 'license'] as const;
 	const images = $derived(client.screenshots);
@@ -58,45 +64,64 @@
 <SEO title={client.name} description={client.platforms.join(', ')} ogImage={images[0]} />
 
 <article>
-	<a class="back" href="/{i18n.lang}/docs/directory/overview"><ArrowLeft size={17} /> {i18n.t('subnav_directory')}</a>
-	<header>
-		<ClientLogo {client} />
-		<div>
-			<h1 dir="auto">{client.name}</h1>
-			<div class="platforms">{client.platforms.join(' · ')}</div>
-		</div>
-		{#if client.stores}
-			<div class="downloads stores">
-				{#each client.stores as store}
-					<a target="_blank" rel="noopener noreferrer" href={store.url}>
-						<img src="/clients/stores/{store.badge}.png" alt={i18n.t('client_download') + ' · ' + store.name} />
-					</a>
-				{/each}
-			</div>
-		{:else if client.download || client.appStore}
-			<div class="downloads">
-				{#if client.appStore}
-					<a target="_blank" rel="noopener noreferrer" class="download" href={client.appStore}>
-						<span class="store-icon" aria-hidden="true"></span>
-						<span class="source-label">{client.download ? 'Mac App Store' : 'App Store'}</span>
-						<ArrowUpRight size={18} />
-					</a>
-				{/if}
-				{#if client.download}
-					<a target="_blank" rel="noopener noreferrer" class="download" href={client.download}>
-						{#if client.download.startsWith('https://open-store.io/')}
-							<img class="openstore-icon" src="/clients/stores/openstore.svg" alt="" />
-							<span class="source-label">OpenStore</span>
-						{:else}
-							<Download size={20} aria-hidden="true" />
-							<span class="source-label">{i18n.t(client.appStore ? 'client_all_downloads' : 'client_download')}</span>
+	<div class="profile-cover" style:--cover-hue={client.accent ?? "var(--primary)"}>
+		<div class="cover-content">
+			<a class="back" href="/{i18n.lang}/docs/directory/overview"><ArrowLeft size={17} /> {i18n.t('subnav_directory')}</a>
+			<header>
+				<ClientLogo {client} />
+				<div>
+					<h1 dir="auto">{client.name}</h1>
+					<div class="platforms">{client.platforms.join(' · ')}</div>
+				</div>
+				{#if client.website || client.stores || client.download || client.appStore}
+					<div class="profile-actions">
+						{#if client.stores}
+							<div class="downloads stores">
+								{#each client.stores as store}
+									<a target="_blank" rel="noopener noreferrer" href={store.url}
+										aria-label={i18n.t('client_download') + ' · ' + store.name} title={store.name}>
+										<span class="store-badge-logo" aria-hidden="true">
+											<img src="/clients/stores/{store.badge}.png" alt="" />
+										</span>
+									</a>
+								{/each}
+							</div>
+						{:else if client.download || client.appStore}
+							<div class="downloads">
+								{#if client.appStore}
+									<a target="_blank" rel="noopener noreferrer" class="download" href={client.appStore}
+										aria-label={client.download ? 'Mac App Store' : 'App Store'} title={client.download ? 'Mac App Store' : 'App Store'}>
+										<span class="store-icon" aria-hidden="true"></span>
+									</a>
+								{/if}
+								{#if client.download}
+									<a target="_blank" rel="noopener noreferrer" class="download" class:openstore={isOpenStore} href={client.download}
+										aria-label={downloadLabel} title={downloadLabel}>
+										{#if isOpenStore}
+											<img class="openstore-icon" src="/clients/stores/openstore.svg" alt="" />
+										{:else}
+											<Download size={20} aria-hidden="true" />
+										{/if}
+									</a>
+								{/if}
+							</div>
 						{/if}
-						<ArrowUpRight size={18} />
-					</a>
+						{#if client.website}
+							<a target="_blank" rel="noopener noreferrer" class="profile-website" href={client.website} aria-label={i18n.t('client_website') + ' · ' + new URL(client.website).hostname}>
+								<Globe size={16} /> <span>{new URL(client.website).hostname}</span> <ArrowUpRight size={16} />
+							</a>
+						{/if}
+					</div>
 				{/if}
-			</div>
-		{/if}
-	</header>
+			</header>
+			{#if olderClient}
+				<aside class="compatibility">
+					<TriangleAlert size={18} aria-hidden="true" />
+					<span><strong>{i18n.t('client_dust_of_history')}</strong> · {i18n.t('client_older_compatibility')}</span>
+				</aside>
+			{/if}
+		</div>
+	</div>
 	<div class="columns">
 		<div>
 			<ClientStatus {client} />
@@ -164,7 +189,7 @@
 					{#if key === 'core' && committed}
 						<div>
 							<dt>{i18n.t('client_last_commit')}</dt>
-							<dd class="commit-date" dir={i18n.dir}><time datetime={committed}>{new Date(committed).toLocaleDateString(i18n.lang, {
+							<dd class="commit-date" class:old={olderClient} dir={i18n.dir}><time datetime={committed}>{new Date(committed).toLocaleDateString(i18n.lang, {
 								dateStyle: 'long', timeZone: 'UTC'
 							})}</time>
 								<span>{commitAge(committed, today, i18n.lang)}</span>
@@ -173,11 +198,6 @@
 					{/if}
 				{/each}
 			</dl>
-			{#if client.website}
-				<a target="_blank" rel="noopener noreferrer" href={client.website} aria-label={i18n.t('client_website') + ' · ' + new URL(client.website).hostname}>
-					<Globe size={16} /> {new URL(client.website).hostname} <ArrowUpRight size={16} />
-				</a>
-			{/if}
 			{#if client.more}
 				<a target="_blank" rel="noopener noreferrer" href={client.more}>{i18n.t('client_more')} <ArrowUpRight size={16} /></a>
 			{/if}
@@ -190,8 +210,38 @@
 {/if}
 
 <style>
+	.profile-cover {
+		padding-block: clamp(1rem, 3vw, 2rem);
+		margin-block-end: 1.5rem;
+		background:
+			radial-gradient(ellipse at 82% 0%, color-mix(in srgb, var(--cover-hue) 23%, transparent), transparent 68%),
+			linear-gradient(180deg, var(--bg-surface), transparent);
+		border-block-end: 1px solid var(--border);
+	}
 
-	article { max-width: 62rem; margin: 1rem auto 5rem; color: var(--text); }
+	.cover-content, .columns {
+		width: min(62rem, calc(100% - 2rem));
+		margin-inline: auto;
+	}
+
+	.profile-cover header { margin-block-end: 0; }
+
+	.compatibility {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.6rem;
+		margin-block-start: 1.25rem;
+		padding: 0.75rem 1rem;
+		border-inline-start: 2px solid currentColor;
+		background: color-mix(in srgb, currentColor 8%, transparent);
+		color: var(--text-muted);
+		line-height: 1.5;
+	}
+
+	.compatibility :global(svg) { flex-shrink: 0; margin-block-start: 0.15rem; }
+
+
+	article { margin: 0 auto 5rem; color: var(--text); }
 	header, a { display: flex; align-items: center; gap: 0.5rem; }
 	a { width: fit-content; color: var(--primary); font-weight: 600; }
 	a:hover { text-decoration: underline; }
@@ -201,14 +251,35 @@
 	h1 { font-size: clamp(1.5rem, 3.5vw, 2.4rem); line-height: 1.2; margin-bottom: 0.4rem; }
 	h1, h2 { font-weight: 700; }
 	h2 { font-size: 1.35rem; }
-	.downloads { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 0.75rem; }
-	.stores { gap: 0.5rem; justify-content: center; }
-	.stores a { width: 9.5rem; max-width: 100%; border-radius: 0.5rem; }
-	.stores img { height: auto; border-radius: 0; }
+	.profile-actions { margin-inline-start: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; min-width: 0; }
+	.profile-website { min-height: 2.75rem; max-width: 100%; padding-inline: 0.65rem; border: 1px solid var(--border); border-radius: 0.55rem; }
+	.profile-website span { overflow-wrap: anywhere; }
+	.profile-website :global(svg) { flex-shrink: 0; }
+	.downloads { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+	.stores { gap: 0.5rem; flex-wrap: nowrap; }
+	.stores a {
+		width: 2.75rem;
+		aspect-ratio: 1;
+		justify-content: center;
+		border: 1px solid var(--border);
+		border-radius: 0.55rem;
+		background: #060606;
+	}
+	.store-badge-logo { position: relative; display: block; width: 1.65rem; aspect-ratio: 1; overflow: hidden; }
+	.store-badge-logo img {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: auto;
+		max-width: none;
+		height: 2.2rem;
+		transform: translate(-16%, -50%);
+	}
 	.stores a:hover { outline: 2px solid var(--primary); }
 	.openstore-icon { width: 1.4rem; height: 1.4rem; border-radius: 0; }
 	.store-icon { width: 1.25rem; height: 1.25rem; background: currentColor; mask: url(/clients/technology/appstore.svg) center / contain no-repeat; }
-	.download { background: var(--primary); color: var(--primary-fg); padding: 0.8rem 1.2rem; border-radius: 0.8rem; }
+	.download { background: var(--primary); color: var(--primary-fg); width: 2.75rem; aspect-ratio: 1; justify-content: center; border-radius: 0.55rem; }
+	.download.openstore { background: #292929; border: 1px solid var(--border); }
 	.columns { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: start; }
 	section, figure { border-radius: 1.2rem; padding: 1.5rem; border: 1px solid var(--border); background: var(--bg-surface); color: var(--text); }
 	figure { margin-bottom: 1.75rem; padding: 1rem; }
@@ -221,6 +292,8 @@
 	dl > div { padding: 0.9rem 0; border-bottom: 1px solid var(--border); }
 	.origin { font-size: 0.875rem; margin-top: 0.25rem; }
 	.commit-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; }
+	.commit-date :is(time, span) { text-decoration: underline; text-decoration-color: var(--text-muted); text-underline-offset: 0.3em; }
+	.commit-date.old :is(time, span) { text-decoration-color: #ef4444; }
 	.commit-date span { color: var(--text-muted); font-size: 0.875rem; }
 	.integration { display: block; color: var(--text-muted); font-size: 0.875rem; margin-top: 0.25rem; }
 	.developers { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
@@ -236,8 +309,6 @@
 	@media (max-width: 760px) {
 		.columns { grid-template-columns: 1fr; }
 		header { --logo-size: 3rem; gap: 0.85rem; }
-		.downloads { width: 100%; }
-		.stores a { width: min(9.5rem, calc(50% - 0.25rem)); }
-		.download { width: 100%; justify-content: center; }
+		.profile-actions { margin-inline-start: 0; width: 100%; }
 	}
 </style>

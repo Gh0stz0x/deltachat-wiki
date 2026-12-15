@@ -10,10 +10,13 @@ order: 100
 
 <div class="client-directory">
 
-# Clients
-
-<ClientGallery />
+<ClientGallery title="Clients" />
 
 </div>
 
-Some projects are experimental. Check the latest release and supported features before switching.
+<p class="client-disclaimer">Unless we explicitly say otherwise, we haven’t reviewed these projects’ source code or verified their claims. Some clients are experimental. Before trusting a client with confidential information, do your own research. Check its latest release, security documentation, and independent reviews.</p>
+
+<div class="client-invite">
+  <strong>Built a new client or spotted something missing?</strong>
+  <a href="/en/docs/directory/contribute">Add or update a client →</a>
+</div>

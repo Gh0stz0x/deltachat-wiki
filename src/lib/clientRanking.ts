@@ -1,8 +1,21 @@
 import snapshot from './clientStars.json';
 import type { Client } from './clients';
 
-const activity: Record<string, { pushed: string; released?: string; stars?: number }> = snapshot.activity;
+const activity: Record<string, { pushed: string; committed?: string; released?: string; stars?: number }> = snapshot.activity;
 const maxStars = Math.max(1, ...Object.values(activity).map(item => item.stars ?? 0));
+
+const inactivityCutoff = new Date(snapshot.date);
+inactivityCutoff.setUTCFullYear(inactivityCutoff.getUTCFullYear() - 2);
+
+export function lastClientUpdate(client: Client) {
+	const project = activity[client.slug];
+	return project?.committed ?? client.lastCommit ?? project?.pushed;
+}
+
+export function isInactiveClient(client: Client) {
+	const lastCommit = lastClientUpdate(client);
+	return lastCommit !== undefined && Date.parse(lastCommit) < inactivityCutoff.getTime();
+}
 
 // Use the snapshot date so offline and server-rendered lists agree.
 function freshness(date: string | undefined, halfLifeDays: number) {

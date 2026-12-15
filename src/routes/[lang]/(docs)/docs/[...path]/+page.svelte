@@ -120,7 +120,7 @@
 		<DocumentSkeleton directory={data.slug === "directory/overview"} />
 	{/if}
 
-	{#if !isMarkdownMode && !zen.active && data.slug}
+	{#if !isMarkdownMode && !zen.active && data.slug && data.slug !== "directory/overview"}
 		<a
 			href="https://github.com/themadorg/deltachat-wiki/edit/main/src/docs/{i18n.lang}/{data.slug}.md"
 			target="_blank"
@@ -490,6 +490,37 @@
 	.markdown-raw-view code {
 		white-space: pre-wrap;
 		word-break: break-all;
+	}
+
+	.doc-content-article :global(.client-disclaimer) {
+		color: var(--text-muted);
+		max-width: 85ch;
+		font-size: 0.9375rem;
+		line-height: 1.7;
+	}
+
+	.doc-content-article :global(.client-invite) {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.5rem;
+		margin-top: 2rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.doc-content-article :global(.client-invite a) {
+		display: inline-block;
+		background: color-mix(in srgb, var(--primary) 10%, transparent);
+		color: var(--primary);
+		padding: 0.6rem 1rem;
+		border-radius: 0.6rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.doc-content-article :global(.client-invite a:hover) {
+		text-decoration: underline;
 	}
 
 	/* Edit on GitHub */

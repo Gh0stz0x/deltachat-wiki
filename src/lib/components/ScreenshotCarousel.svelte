@@ -8,9 +8,11 @@
 	const i18n = getI18n();
 	let start: PointerEvent | undefined;
 	let dragged = false;
+	let direction = $state(0);
 
 	export function move(step: number) {
 		if (count < 2) return;
+		direction = Math.sign(step);
 		index = (index + step + count) % count;
 		change?.();
 	}
@@ -42,7 +44,7 @@
 </script>
 
 <div class="carousel" dir="ltr">
-	<div class="slides" class:swipeable={count > 1 && !zoomed} role="group"
+	<div class="slides" style:--slide-offset={direction * 18 + "%"} class:swipeable={count > 1 && !zoomed} role="group"
 		onpointerdown={down} onpointerup={up} onpointercancel={() => start = undefined}
 		onclickcapture={preventDragClick}>
 		{@render children()}
@@ -57,10 +59,10 @@
 <style>
 	.carousel { position: relative; width: 100%; height: 100%; min-height: 0; }
 	@media (prefers-reduced-motion: no-preference) {
-		.slides :global(img) { animation: slide-in 280ms cubic-bezier(.2,.7,.2,1); }
+		.slides :global(img) { animation: slide-in 360ms cubic-bezier(.22,1,.36,1); }
 	}
-	@keyframes slide-in { from { opacity: 0; transform: scale(.975); } }
-	.slides { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr); }
+	@keyframes slide-in { from { opacity: 0; transform: translateX(var(--slide-offset)) scale(.975); } }
+	.slides { overflow: clip; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr); }
 	.swipeable { touch-action: pan-y pinch-zoom; user-select: none; }
 	button, .counter {
 		position: absolute;

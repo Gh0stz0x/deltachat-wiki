@@ -317,7 +317,7 @@
         </nav>
     {/if}
 
-    <div class="docs-container" class:directory class:server-overview={serverSection}>
+    <div class="docs-container" class:directory class:client-profile={!!page.params.client} class:server-overview={serverSection}>
         <div class="mail-art" class:visible={serverSection} class:featured={showMailArt}
             class:relay={currentSlug?.startsWith("servers/chatmail/")} aria-hidden="true"></div>
         <!-- Sidebar -->
@@ -635,6 +635,9 @@
         padding-inline: 1rem;
     }
 
+    .client-profile .docs-main { padding-block-start: 0; }
+    .client-profile .content-wrapper { padding-inline: 0; }
+
     :global(::view-transition-group(client-logo)) {
         animation-duration: 360ms;
         animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
@@ -644,7 +647,7 @@
         animation: none;
     }
 
-    .directory .content-wrapper :global(.prose h1) {
+    .directory .content-wrapper :global(.prose h1:not(.gallery-heading h1)) {
         font-size: 1.75rem;
         margin: 0.5rem 0 1.25rem;
         padding-bottom: 0.5rem;

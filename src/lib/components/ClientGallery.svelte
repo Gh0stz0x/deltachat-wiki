@@ -1,17 +1,60 @@
 <script lang="ts">
-	import { Globe, ImageOff, LayoutGrid, Monitor, Terminal } from '@lucide/svelte';
+	import { Globe, ImageOff, LayoutGrid, Monitor, SlidersHorizontal, Terminal, X } from '@lucide/svelte';
 	import { onDestroy, tick } from 'svelte';
 	import { flip } from 'svelte/animate';
 	import { fade } from 'svelte/transition';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { clients, maintainers, type Client } from '$lib/clients';
-	import { rankClients } from '$lib/clientRanking';
+	import { isInactiveClient, lastClientUpdate, rankClients } from '$lib/clientRanking';
 	import GitHubStars from '$lib/components/GitHubStars.svelte';
 	import ScreenshotCarousel from './ScreenshotCarousel.svelte';
 	import ClientLogo from './ClientLogo.svelte';
+	import snapshot from '$lib/clientStars.json';
 	import { getI18n } from '$lib/i18n.svelte';
 
+	let { title }: { title: string } = $props();
 	const i18n = getI18n();
+	type ActivityFilter = 'all' | 'recent' | 'old';
+	type SortOrder = 'recommended' | 'stars' | 'updated';
+	const starsByClient: Record<string, { pushed: string; stars?: number }> = snapshot.activity;
+	let sortOrder = $state<SortOrder>('recommended');
+	let draftSort = $state<SortOrder>('recommended');
+	const updatePeriods = [0, 6, 12, 24] as const;
+	let updatePeriod = $state(0);
+	let draftUpdatePeriod = $state(0);
+	const updateCutoff = $derived.by(() => {
+		const cutoff = new Date(snapshot.date);
+		const day = cutoff.getUTCDate();
+		cutoff.setUTCDate(1);
+		cutoff.setUTCMonth(cutoff.getUTCMonth() - updatePeriod);
+		const monthEnd = new Date(Date.UTC(cutoff.getUTCFullYear(), cutoff.getUTCMonth() + 1, 0));
+		cutoff.setUTCDate(Math.min(day, monthEnd.getUTCDate()));
+		return cutoff.getTime();
+	});
+	let activityFilter = $state<ActivityFilter>('all');
+	let draftActivity = $state<ActivityFilter>('all');
+	let filterDialog: HTMLDialogElement;
+
+	function oldClient(client: Client) {
+		return !!client.lastCommit || isInactiveClient(client) || client.status === 'archived' || client.status === 'historical';
+	}
+
+	function openFilters() {
+		dismiss();
+		draftActivity = activityFilter;
+		draftSort = sortOrder;
+		draftUpdatePeriod = updatePeriod;
+		filterDialog.showModal();
+	}
+
+	function applyFilters(event: SubmitEvent) {
+		event.preventDefault();
+		dismiss();
+		activityFilter = draftActivity;
+		sortOrder = draftSort;
+		updatePeriod = draftUpdatePeriod;
+		filterDialog.close();
+	}
 	const ranked = rankClients(clients);
 	const platformOrder = ['Windows', 'macOS', 'Linux', 'Android', 'iOS', 'iPadOS', 'Ubuntu Touch',
 		'Sailfish OS', 'Terminal', 'Haiku', 'Web', 'Desktop', 'Windows Mobile'];
@@ -24,6 +67,15 @@
 	};
 	const symbols = { Web: Globe, Desktop: Monitor, Terminal, '': LayoutGrid };
 	let filter = $state('');
+	const visibleClients = $derived(ranked.filter(client =>
+		(!filter || client.platforms.includes(filter)) &&
+		(activityFilter === 'all' || oldClient(client) === (activityFilter === 'old')) &&
+		(!updatePeriod || Date.parse(lastClientUpdate(client) ?? '') >= updateCutoff)
+	).sort((a, b) => {
+		if (sortOrder === 'stars') return (starsByClient[b.slug]?.stars ?? -1) - (starsByClient[a.slug]?.stars ?? -1);
+		if (sortOrder === 'updated') return (Date.parse(lastClientUpdate(b) ?? '') || 0) - (Date.parse(lastClientUpdate(a) ?? '') || 0);
+		return 0;
+	}));
 	let highlight = $state<HTMLSpanElement>();
 
 	async function selectPlatform(platform: string) {
@@ -124,15 +176,18 @@
 	onkeydown={(event) => { if (event.key === 'Escape') dismiss(); }} />
 
 {#if preview}
-	<div class="not-prose card-preview" role="group"
+	{@const lastUpdate = lastClientUpdate(preview.client)}
+	<div class="not-prose card-preview" class:quiet={!!preview.client.lastCommit || isInactiveClient(preview.client)} role="group"
 		onpointerenter={keepOpen} onpointerleave={() => { timer = setTimeout(dismiss, 220); }}
 		onfocusin={keepOpen} style:width={preview.width + 'px'} style:height={preview.height + 'px'}
 		style:left={preview.x + 'px'} style:top={preview.y + 'px'}>
 		<div class="preview-media">
 			{#if preview.images.length}
 				<ScreenshotCarousel count={preview.images.length} bind:index={slide}>
-					<img src={preview.images[slide]} alt={preview.client.name} draggable="false"
-						onerror={() => { if (preview) preview.images = []; }} />
+					{#key slide}
+						<img src={preview.images[slide]} alt={preview.client.name} draggable="false"
+							onerror={() => { if (preview) preview.images = []; }} />
+					{/key}
 				</ScreenshotCarousel>
 			{:else}
 				<ImageOff size={26} />
@@ -154,11 +209,68 @@
 					<a href={person.url} target="_blank" rel="noopener noreferrer"><bdi>{person.name}</bdi></a>
 				{/each}
 			</span>
+			{#if preview.client.lastCommit || isInactiveClient(preview.client)}
+				<small class="inactivity-note">
+					{i18n.t('client_inactivity_note')}
+					{#if lastUpdate && Number.isFinite(Date.parse(lastUpdate))}
+						· <time datetime={lastUpdate}>{new Date(lastUpdate).toLocaleDateString(i18n.lang, {
+							dateStyle: 'medium', timeZone: 'UTC'
+						})}</time>
+					{/if}
+				</small>
+			{/if}
 		</div>
 	</div>
 {/if}
 
 <div class="not-prose gallery">
+	<div class="gallery-heading">
+		<h1>{title}</h1>
+		<button class="filter-toggle" aria-haspopup="dialog" onclick={openFilters}>
+			<SlidersHorizontal size={17} /> {i18n.t('gallery_filters')}
+			{#if activityFilter !== 'all' || sortOrder !== 'recommended' || updatePeriod}<span class="filter-count">{Number(activityFilter !== 'all') + Number(sortOrder !== 'recommended') + Number(!!updatePeriod)}</span>{/if}
+		</button>
+	</div>
+	<dialog bind:this={filterDialog} aria-labelledby="gallery-filter-title">
+		<form onsubmit={applyFilters}>
+			<div class="dialog-heading">
+				<h2 id="gallery-filter-title">{i18n.t('gallery_filters')}</h2>
+				<button type="button" class="dialog-close" aria-label={i18n.t('gallery_close')} onclick={() => filterDialog.close()}>
+					<X size={20} />
+				</button>
+			</div>
+			<div class="dialog-body">
+
+				<label for="gallery-filter-activity">{i18n.t('gallery_activity')}</label>
+				<select id="gallery-filter-activity" bind:value={draftActivity}>
+						<option value="all">{i18n.t('gallery_activity_all')}</option>
+						<option value="recent">{i18n.t('gallery_activity_recent')}</option>
+						<option value="old">{i18n.t('gallery_activity_old')}</option>
+					</select>
+				<label for="gallery-filter-sort">{i18n.t('gallery_sort')}</label>
+				<select id="gallery-filter-sort" bind:value={draftSort}>
+					<option value="recommended">{i18n.t('gallery_sort_recommended')}</option>
+					<option value="stars">{i18n.t('gallery_sort_stars')}</option>
+					<option value="updated">{i18n.t('gallery_sort_updated')}</option>
+				</select>
+				<fieldset class="update-period">
+					<legend>{i18n.t('gallery_sort_updated')}</legend>
+					<div class="period-options">
+						{#each updatePeriods as months}
+							<button type="button" aria-pressed={draftUpdatePeriod === months} onclick={() => draftUpdatePeriod = months}>
+								{months ? i18n.t('gallery_updated_within_' + months) : i18n.t('gallery_updated_any')}
+							</button>
+						{/each}
+					</div>
+				</fieldset>
+			</div>
+			<div class="dialog-actions">
+				<button type="button" onclick={() => { draftActivity = 'all'; draftSort = 'recommended'; draftUpdatePeriod = 0; }}>{i18n.t('gallery_reset')}</button>
+				<button type="submit">{i18n.t('gallery_apply')}</button>
+			</div>
+		</form>
+	</dialog>
+	{#if visibleClients.length === 0}<p class="filter-empty" role="status">{i18n.t('gallery_no_matches')}</p>{/if}
 	<div class="filters">
 		{#each platforms as platform}
 			<button aria-pressed={filter === platform} onclick={() => selectPlatform(platform)}>
@@ -169,8 +281,8 @@
 		{/each}
 	</div>
 	<div class="cards">
-		{#each ranked.filter(client => !filter || client.platforms.includes(filter)) as client (client.slug)}
-			<div class="entry" class:quiet={!!client.lastCommit}
+		{#each visibleClients as client (client.slug)}
+			<div class="entry" class:quiet={!!client.lastCommit || isInactiveClient(client)}
 				animate:flip={{ duration: prefersReducedMotion.current ? 0 : 280 }}
 				in:fade={{ duration: prefersReducedMotion.current ? 0 : 220 }}>
 				<a class="card"
@@ -187,6 +299,9 @@
 								<span role="img" aria-label={platform} title={platform}>{@render platformIcon(platform, 15)}</span>
 							{/each}
 						</span>
+						{#if client.lastCommit || isInactiveClient(client)}
+							<small class="inactivity-note">{i18n.t('client_inactivity_note')}</small>
+						{/if}
 					</span>
 				</a>
 				<div class="rating">
@@ -204,6 +319,58 @@
 </div>
 
 <style>
+	.gallery-heading, .dialog-heading, .dialog-actions {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+	}
+	.gallery-heading { border-block-end: 1px solid var(--border); margin-block-end: 1.25rem; padding-block-end: 0.55rem; }
+	.gallery-heading h1 { margin: 0; border: 0; padding: 0; font-size: 1.75rem; font-weight: 750; }
+	.filter-toggle, .dialog-actions button, .dialog-close {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		border: 1px solid var(--border);
+		border-radius: 0.55rem;
+		padding: 0.5rem 0.75rem;
+		background: var(--bg-surface);
+		color: var(--text);
+		cursor: pointer;
+	}
+	.filter-toggle:hover, .dialog-actions button:hover, .dialog-close:hover { border-color: var(--primary); }
+	.filter-count { color: var(--primary); }
+	dialog {
+		position: fixed;
+		inset: 0;
+		margin: auto;
+		width: min(28rem, calc(100% - 2rem));
+		padding: 0;
+		overflow: hidden;
+		max-height: calc(100dvh - 2rem);
+		border: 1px solid var(--border);
+		border-radius: 0.9rem;
+		background: var(--bg-elevated);
+		color: var(--text);
+	}
+	dialog::backdrop { background: rgb(0 0 0 / 55%); }
+	dialog form { display: flex; flex-direction: column; max-height: calc(100dvh - 2rem); }
+	.dialog-heading, .dialog-body, .dialog-actions { padding: 1rem 1.25rem; }
+	.dialog-heading { border-block-end: 1px solid var(--border); }
+	.dialog-body { display: grid; gap: 0.65rem; overflow-y: auto; overscroll-behavior: contain; }
+	.dialog-body select { margin-block-end: 0.5rem; }
+	.dialog-actions { border-block-start: 1px solid var(--border); }
+	.update-period { border: 0; padding: 0; margin: 0; min-width: 0; }
+	.update-period legend { padding: 0; margin-block-end: 0.55rem; }
+	.period-options { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+	.period-options button { border: 1px solid var(--border); border-radius: 2rem; padding: 0.35rem 0.7rem; cursor: pointer; }
+	.period-options button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-glow); color: var(--primary); }
+	dialog .dialog-heading h2 { margin: 0; padding: 0; border: 0; font-size: 1.25rem; font-weight: 700; }
+	.dialog-close { width: 2rem; height: 2rem; padding: 0; justify-content: center; border-radius: 50%; }
+	dialog select { border: 1px solid var(--border); border-radius: 0.5rem; background: var(--bg-surface); color: var(--text); padding: 0.55rem; }
+	.dialog-actions button[type="submit"] { background: var(--primary); color: var(--primary-fg); }
+	.filter-empty { color: var(--text-muted); }
+
 	.card-preview {
 		position: fixed;
 		z-index: 100;
@@ -315,7 +482,8 @@
 		gap: 1rem;
 	}
 	.entry { position: relative; }
-	.entry.quiet { filter: grayscale(1); }
+	.inactivity-note { color: var(--text-muted); line-height: 1.4; }
+	.entry.quiet, .card-preview.quiet { filter: grayscale(1); }
 	.rating { display: flex; align-items: center; gap: 0.55rem; pointer-events: none; }
 	.rating .website {
 		display: grid;

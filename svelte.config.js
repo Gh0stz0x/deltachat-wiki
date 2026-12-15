@@ -7,6 +7,7 @@ import { supportedLangCodes } from './src/lib/languages.ts';
 const prerenderEntries = [
 	'*',
 	...supportedLangCodes.map(code => `/${code}`),
+	...supportedLangCodes.map(code => `/${code}/docs/directory/contribute`),
 	'/sitemap.xml',
 	'/llms-full.txt'
 ];
