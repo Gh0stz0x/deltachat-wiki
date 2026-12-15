@@ -1,3 +1,7 @@
+## [1.7.1](https://github.com/themadorg/deltachat-wiki/compare/v1.7.0...v1.7.1) (2026-12-15)
+
+- fix: isolate Cloudflare production deployments from pull requests ([bb2fb31](https://github.com/themadorg/deltachat-wiki/commit/bb2fb319b0f9f94d9f29061ac4c022e3f6dc6d3c))
+
 ## [1.7.0](https://github.com/themadorg/deltachat-wiki/compare/v1.6.0...v1.7.0) (2026-12-15)
 
 - fix: prerender server documentation without accessing request parameters ([84ea8ff](https://github.com/themadorg/deltachat-wiki/commit/84ea8ff8b3702a7f0559ed56b17c0f8b671218a4))
