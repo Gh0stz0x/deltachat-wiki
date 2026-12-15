@@ -1,3 +1,10 @@
+# [1.6.0](https://github.com/themadorg/deltachat-wiki/compare/v1.5.1...v1.6.0) (2026-12-15)
+
+
+### Features
+
+* add localized client directory and profiles and simplify the homepage hero ([d9dbef6](https://github.com/themadorg/deltachat-wiki/commit/d9dbef6512e68e8f6b24108bb91e317e1921f9c0))
+
 ## [1.5.1](https://github.com/themadorg/deltachat-wiki/compare/v1.5.0...v1.5.1) (2026-07-09)
 
 
