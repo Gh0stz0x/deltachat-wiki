@@ -12,7 +12,8 @@ permissions:
 
 concurrency:
   group: wiki-${{ github.ref }}
-  cancel-in-progress: false
+  # Shared by CI and stats. Keep queued pushes when another run arrives.
+  queue: max
 
 jobs:
   build:
@@ -74,7 +75,14 @@ jobs:
             git add .version package.json CHANGELOG.md
             git commit -m "chore(release): $version [skip ci]"
             git tag "$tag"
-            git push --atomic origin HEAD:main "refs/tags/$tag"
+            if ! git push --atomic origin HEAD:main "refs/tags/$tag"; then
+              current=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+              if [[ "$current" != "$GITHUB_SHA" && "$current" != "$(git rev-parse HEAD)" ]]; then
+                echo "Main advanced during release. Skipping this revision."
+                exit 0
+              fi
+              exit 1
+            fi
             tip=$(git rev-parse HEAD)
           else
             echo "sha=$tip" >> "$GITHUB_OUTPUT"
@@ -118,13 +126,22 @@ jobs:
           name: build-output
           path: output
       - name: Check production revision
+        id: revision
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ needs.release.outputs.sha || github.sha }}
         run: |
-          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$SHA"
+          set -euo pipefail
           test -f output/build/en.html
+          current=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          test -n "$current"
+          if [[ "$current" == "$SHA" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping superseded build $SHA. Main is now $current."
+          fi
       - name: Deploy to Cloudflare Pages
+        if: steps.revision.outputs.current == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

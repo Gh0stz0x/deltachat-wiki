@@ -9,8 +9,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-project-stats
-  cancel-in-progress: false
+  group: wiki-${{ github.ref }}
+  # Shared by CI and stats. Keep queued pushes when another run arrives.
+  queue: max
 
 jobs:
   refresh:
@@ -42,4 +43,8 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'chore(stats): refresh project activity'
-          git -c credential.helper='!gh auth git-credential' push origin HEAD:main
+          if ! git -c credential.helper='!gh auth git-credential' push origin HEAD:main; then
+            current=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+            test -n "$current" && test "$current" != "$(git rev-parse HEAD^)" || exit 1
+            echo "Main advanced during refresh. Leaving the newer revision intact."
+          fi
