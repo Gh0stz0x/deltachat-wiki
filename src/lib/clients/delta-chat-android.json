@@ -33,6 +33,11 @@
       "url": "https://f-droid.org/packages/com.b44t.messenger/"
     },
     {
+      "name": "AppGallery",
+      "badge": "appgallery",
+      "url": "https://url.cloud.huawei.com/pXnbdjuOhW?shareTo=qrcode"
+    },
+    {
       "name": "APK",
       "badge": "github",
       "url": "https://download.delta.chat/android/deltachat-gplay-release-2.69.0.apk"

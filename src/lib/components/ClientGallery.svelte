@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Globe, ImageOff, LayoutGrid, Monitor, SlidersHorizontal, Terminal, X } from '@lucide/svelte';
-	import { onDestroy, tick } from 'svelte';
+	import { Globe, ImageOff, Monitor, SlidersHorizontal, Terminal, X } from '@lucide/svelte';
+	import { onDestroy } from 'svelte';
 	import { flip } from 'svelte/animate';
 	import { fade } from 'svelte/transition';
 	import { prefersReducedMotion } from 'svelte/motion';
@@ -33,6 +33,15 @@
 	});
 	let activityFilter = $state<ActivityFilter>('all');
 	let draftActivity = $state<ActivityFilter>('all');
+	const licenses = [...new Set(clients.flatMap(client => client.license ? [client.license] : []))].sort();
+	let excludedLicenses = $state<string[]>([]);
+	let draftExcludedLicenses = $state<string[]>([]);
+
+	function toggleLicense(license: string) {
+		draftExcludedLicenses = draftExcludedLicenses.includes(license)
+			? draftExcludedLicenses.filter(item => item !== license)
+			: [...draftExcludedLicenses, license];
+	}
 	let filterDialog: HTMLDialogElement;
 
 	function oldClient(client: Client) {
@@ -42,6 +51,7 @@
 	function openFilters() {
 		dismiss();
 		draftActivity = activityFilter;
+		draftExcludedLicenses = [...excludedLicenses];
 		draftSort = sortOrder;
 		draftUpdatePeriod = updatePeriod;
 		filterDialog.showModal();
@@ -51,24 +61,22 @@
 		event.preventDefault();
 		dismiss();
 		activityFilter = draftActivity;
+		excludedLicenses = [...draftExcludedLicenses];
 		sortOrder = draftSort;
 		updatePeriod = draftUpdatePeriod;
+		if (selectedPlatform && !platformOptions.includes(selectedPlatform)) selectedPlatform = "";
 		filterDialog.close();
 	}
 	const ranked = rankClients(clients);
-	const platformOrder = ['Windows', 'macOS', 'Linux', 'Android', 'iOS', 'iPadOS', 'Ubuntu Touch',
-		'Sailfish OS', 'Terminal', 'Haiku', 'Web', 'Desktop', 'Windows Mobile'];
-	const available = new Set(clients.flatMap(client => client.platforms));
-	const platforms = ['', ...new Set([...platformOrder, ...available].filter(platform => available.has(platform)))];
 	const logos: Record<string, string> = {
 		Windows: 'windows', 'Windows Mobile': 'windows', macOS: 'apple', iOS: 'apple',
 		iPadOS: 'apple', Linux: 'linux', Android: 'android', 'Ubuntu Touch': 'ubuntu',
 		'Sailfish OS': 'sailfishos'
 	};
-	const symbols = { Web: Globe, Desktop: Monitor, Terminal, '': LayoutGrid };
-	let filter = $state('');
-	const visibleClients = $derived(ranked.filter(client =>
-		(!filter || client.platforms.includes(filter)) &&
+	const symbols = { Web: Globe, Desktop: Monitor, Terminal };
+	let selectedPlatform = $state("");
+	const matchingClients = $derived(ranked.filter(client =>
+		!excludedLicenses.includes(client.license ?? "") &&
 		(activityFilter === 'all' || oldClient(client) === (activityFilter === 'old')) &&
 		(!updatePeriod || Date.parse(lastClientUpdate(client) ?? '') >= updateCutoff)
 	).sort((a, b) => {
@@ -76,20 +84,16 @@
 		if (sortOrder === 'updated') return (Date.parse(lastClientUpdate(b) ?? '') || 0) - (Date.parse(lastClientUpdate(a) ?? '') || 0);
 		return 0;
 	}));
-	let highlight = $state<HTMLSpanElement>();
 
-	async function selectPlatform(platform: string) {
-		if (filter === platform) return;
+	const platformOptions = $derived([...new Set(matchingClients.flatMap(client => client.platforms))]
+		.sort((a, b) => a.localeCompare(b, i18n.lang)));
+	const visibleClients = $derived(selectedPlatform
+		? matchingClients.filter(client => client.platforms.includes(selectedPlatform))
+		: matchingClients);
+
+	function choosePlatform(platform: string) {
 		dismiss();
-		const previous = highlight?.getBoundingClientRect();
-		filter = platform;
-		await tick();
-		if (!highlight || !previous || prefersReducedMotion.current) return;
-		const next = highlight.getBoundingClientRect();
-		highlight.animate([
-			{ transform: `translate(${previous.left - next.left}px, ${previous.top - next.top}px) scaleX(${previous.width / next.width})` },
-			{ transform: 'none' }
-		], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
+		selectedPlatform = platform;
 	}
 
 	let preview = $state<{ client: Client; images: string[]; width: number; height: number; x: number; y: number }>();
@@ -228,10 +232,10 @@
 		<h1>{title}</h1>
 		<button class="filter-toggle" aria-haspopup="dialog" onclick={openFilters}>
 			<SlidersHorizontal size={17} /> {i18n.t('gallery_filters')}
-			{#if activityFilter !== 'all' || sortOrder !== 'recommended' || updatePeriod}<span class="filter-count">{Number(activityFilter !== 'all') + Number(sortOrder !== 'recommended') + Number(!!updatePeriod)}</span>{/if}
+			{#if activityFilter !== 'all' || sortOrder !== 'recommended' || updatePeriod || excludedLicenses.length}<span class="filter-count">{Number(activityFilter !== 'all') + Number(sortOrder !== 'recommended') + Number(!!updatePeriod) + Number(excludedLicenses.length > 0)}</span>{/if}
 		</button>
 	</div>
-	<dialog bind:this={filterDialog} aria-labelledby="gallery-filter-title">
+	<dialog bind:this={filterDialog} closedby="any" aria-labelledby="gallery-filter-title">
 		<form onsubmit={applyFilters}>
 			<div class="dialog-heading">
 				<h2 id="gallery-filter-title">{i18n.t('gallery_filters')}</h2>
@@ -247,6 +251,15 @@
 						<option value="recent">{i18n.t('gallery_activity_recent')}</option>
 						<option value="old">{i18n.t('gallery_activity_old')}</option>
 					</select>
+				<fieldset class="update-period">
+					<legend>{i18n.t('client_license')}</legend>
+					<div class="period-options license-options">
+						{#each licenses as license}
+							<button type="button" aria-pressed={!draftExcludedLicenses.includes(license)}
+								onclick={() => toggleLicense(license)}>{license}</button>
+						{/each}
+					</div>
+				</fieldset>
 				<label for="gallery-filter-sort">{i18n.t('gallery_sort')}</label>
 				<select id="gallery-filter-sort" bind:value={draftSort}>
 					<option value="recommended">{i18n.t('gallery_sort_recommended')}</option>
@@ -265,21 +278,25 @@
 				</fieldset>
 			</div>
 			<div class="dialog-actions">
-				<button type="button" onclick={() => { draftActivity = 'all'; draftSort = 'recommended'; draftUpdatePeriod = 0; }}>{i18n.t('gallery_reset')}</button>
+				<button type="button" onclick={() => { draftActivity = 'all'; draftExcludedLicenses = []; draftSort = 'recommended'; draftUpdatePeriod = 0; }}>{i18n.t('gallery_reset')}</button>
 				<button type="submit">{i18n.t('gallery_apply')}</button>
 			</div>
 		</form>
 	</dialog>
-	{#if visibleClients.length === 0}<p class="filter-empty" role="status">{i18n.t('gallery_no_matches')}</p>{/if}
-	<div class="filters">
-		{#each platforms as platform}
-			<button aria-pressed={filter === platform} onclick={() => selectPlatform(platform)}>
-				{#if filter === platform}<span class="highlight" bind:this={highlight}></span>{/if}
-				{@render platformIcon(platform, 16)}
-				<span class="filter-label">{platform || i18n.t('gallery_all')}</span>
+	{#if platformOptions.length}
+		<div class="platform-filters">
+			<button type="button" aria-pressed={!selectedPlatform} onclick={() => choosePlatform("")}>
+				{i18n.t('gallery_all')}
 			</button>
-		{/each}
-	</div>
+			{#each platformOptions as platform (platform)}
+				<button type="button" aria-pressed={selectedPlatform === platform} onclick={() => choosePlatform(platform)}>
+					{@render platformIcon(platform, 16)}
+					{platform}
+				</button>
+			{/each}
+		</div>
+	{/if}
+	{#if visibleClients.length === 0}<p class="filter-empty" role="status">{i18n.t('gallery_no_matches')}</p>{/if}
 	<div class="cards">
 		{#each visibleClients as client (client.slug)}
 			<div class="entry" class:quiet={!!client.lastCommit || isInactiveClient(client)}
@@ -429,53 +446,20 @@
 	}
 	.gallery { color: var(--text); line-height: 1.4; }
 	button { cursor: pointer; }
-	.filters {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.35rem;
-	}
 	.platform-icon { width: 1em; height: 1em; margin: 0; }
 	span.platform-icon { background: currentColor; }
-	.filters {
-		position: sticky;
-		top: calc(var(--header-height) + var(--subnav-height));
-		z-index: 20;
-		background: var(--bg);
-		padding-block: 0.6rem;
-		margin-block: -0.6rem 0.8rem;
-	}
-	.filter-label { line-height: 1; }
-	.filter-label:not(:lang(fa)) { text-box: trim-both cap alphabetic; }
-	@media (max-width: 760px) {
-		.filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
-	}
-	.highlight {
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		background: var(--primary);
-		border-radius: inherit;
-		pointer-events: none;
-		transform-origin: left center;
-	}
-	.filters button {
-		position: relative;
-		font-weight: 600;
-		min-height: 2.125rem;
+	.platform-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-block-end: 1.25rem; }
+	.platform-filters button {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;
-		white-space: nowrap;
 		padding: 0.45rem 0.65rem;
+		border: 1px solid var(--border);
+		border-radius: 0.6rem;
 		font-size: 0.85rem;
 		color: var(--text-muted);
-		border-radius: 0.6rem;
 	}
-	.filters button[aria-pressed="false"]:hover { background: var(--primary-glow); color: var(--text); }
-	.filters button[aria-pressed="true"] { color: var(--primary-fg); }
-	@media (prefers-reduced-motion: no-preference) {
-		.filters button { transition: color 180ms ease, background-color 180ms ease; }
-	}
+	.platform-filters button[aria-pressed="true"] { background: var(--primary); color: var(--primary-fg); }
 	.cards {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
@@ -483,6 +467,9 @@
 	}
 	.entry { position: relative; }
 	.inactivity-note { color: var(--text-muted); line-height: 1.4; }
+	.license-options { gap: 0.35rem; }
+	.license-options button { font-size: 0.8rem; padding: 0.2rem 0.55rem; }
+	.license-options button[aria-pressed="false"] { color: var(--text-muted); }
 	.entry.quiet, .card-preview.quiet { filter: grayscale(1); }
 	.rating { display: flex; align-items: center; gap: 0.55rem; pointer-events: none; }
 	.rating .website {
@@ -517,7 +504,6 @@
 	.identity strong { font-size: 1.1rem; line-height: 1.28; letter-spacing: -0.02em; }
 	.platforms { display: flex; align-items: center; gap: 0.55rem; color: var(--text-muted); font-size: 15px; }
 	.platforms > span { display: inline-flex; }
-	.filters .platform-icon { font-size: 1rem; }
 	.card:dir(rtl) .identity { text-align: right; }
 
 	.rating {

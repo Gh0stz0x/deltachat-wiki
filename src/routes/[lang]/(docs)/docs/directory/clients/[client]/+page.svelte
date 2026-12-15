@@ -80,13 +80,14 @@
 								{#each client.stores as store}
 									<a target="_blank" rel="noopener noreferrer" href={store.url}
 										aria-label={i18n.t('client_download') + ' · ' + store.name} title={store.name}>
-										<span class="store-badge-logo" aria-hidden="true">
-											<img src="/clients/stores/{store.badge}.png" alt="" />
+										<span class="store-badge-logo" class:standalone={store.badge === "homebrew"} aria-hidden="true">
+											<img src="/clients/stores/{store.badge}.{["appgallery", "homebrew"].includes(store.badge) ? "webp" : "png"}" alt="" />
 										</span>
 									</a>
 								{/each}
 							</div>
-						{:else if client.download || client.appStore}
+						{/if}
+							{#if client.download || client.appStore}
 							<div class="downloads">
 								{#if client.appStore}
 									<a target="_blank" rel="noopener noreferrer" class="download" href={client.appStore}
@@ -275,6 +276,7 @@
 		height: 2.2rem;
 		transform: translate(-16%, -50%);
 	}
+	.store-badge-logo.standalone img { width: 100%; height: 100%; transform: translate(-50%, -50%); }
 	.stores a:hover { outline: 2px solid var(--primary); }
 	.openstore-icon { width: 1.4rem; height: 1.4rem; border-radius: 0; }
 	.store-icon { width: 1.25rem; height: 1.25rem; background: currentColor; mask: url(/clients/technology/appstore.svg) center / contain no-repeat; }

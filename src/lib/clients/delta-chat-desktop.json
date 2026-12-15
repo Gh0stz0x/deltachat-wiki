@@ -25,6 +25,13 @@
   "requirements": "Windows 10+ · macOS 13+ · Linux (x86_64, arm64)",
   "stack": "TypeScript · React · Electron",
   "packages": "Windows · Mac App Store · DMG · Flatpak · DEB · RPM · AppImage",
+  "stores": [
+    {
+      "name": "Homebrew",
+      "badge": "homebrew",
+      "url": "https://formulae.brew.sh/cask/deltachat"
+    }
+  ],
   "source": "https://github.com/deltachat/deltachat-desktop",
   "logo": "/clients/logos/dcdesktop.png",
   "screenshotSource": "https://chatmail.at/clients",
