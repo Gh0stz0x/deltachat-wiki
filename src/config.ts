@@ -4,10 +4,10 @@ export const config = {
             { labelKey: "subnav_general", slug: "general/introduction", prefix: "general" },
             { labelKey: "subnav_webxdc", slug: "webxdc/overview", prefix: "webxdc" },
             { labelKey: "subnav_bot", slug: "bot/overview", prefix: "bot" },
+            { labelKey: "subnav_directory", slug: "directory/overview", prefix: "directory" },
             { labelKey: "subnav_servers", slug: "servers/overview", prefix: "servers" },
             { labelKey: "subnav_autocrypt2", slug: "autocrypt2/overview", prefix: "autocrypt2" },
             { labelKey: "subnav_building", slug: "building/overview", prefix: "building" },
-            { labelKey: "subnav_directory", slug: "directory/overview", prefix: "directory" }
         ]
     },
     brand: {

@@ -1,168 +1,150 @@
-name: "CI Pipeline"
+name: CI Pipeline
 
 on:
   push:
     branches: [main, dev]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
-  packages: write
-  id-token: write
-  checks: write
-  deployments: write
+  contents: read
+
+concurrency:
+  group: wiki-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  lint-and-build:
-    name: Lint & Build
+  build:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Sync SvelteKit
-        run: bun --bun run prepare
-
-      - name: Type check
-        run: bun --bun run check
-
-      - name: Build site
-        run: bun --bun run build
-
-      - name: Build Webxdc
-        run: bun --bun run build:xdc
-
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-output
-          path: |
-            build/
-            dist/deltachat-wiki.xdc
-          retention-days: 1
-
-  semantic-release:
-    name: Semantic Release
-    runs-on: ubuntu-latest
-    needs: [lint-and-build]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           persist-credentials: false
-
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Download build artifacts
-        uses: actions/download-artifact@v4
+          bun-version: 1.4.2
+      - run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - run: python3 scripts/release.py --check
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: python3 scripts/release.py --write
+      - run: bun install --frozen-lockfile
+      - run: bun --bun run check
+      - run: bun --bun run build:xdc
+      - uses: actions/upload-artifact@v4
         with:
           name: build-output
+          path: |
+            build/
+            dist/deltachat-wiki.xdc
+          retention-days: 7
 
-      - name: Package site for release
-        run: tar -czf dist/deltachat-wiki-site.tar.gz -C build .
-
-      - name: Install semantic-release plugins
-        run: npm install --no-save semantic-release @semantic-release/commit-analyzer @semantic-release/release-notes-generator @semantic-release/changelog @semantic-release/npm @semantic-release/exec @semantic-release/github @semantic-release/git
-
-      - name: Release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx semantic-release
-
-  deploy:
-    name: Deploy to Cloudflare Pages
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
     runs-on: ubuntu-latest
-    needs: [lint-and-build, semantic-release]
-    if: always() && needs.lint-and-build.result == 'success' && (needs.semantic-release.result == 'success' || needs.semantic-release.result == 'skipped')
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.publish.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
-
-      - name: Download build artifacts
-        uses: actions/download-artifact@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
         with:
           name: build-output
+      - name: Publish stable release
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(python3 scripts/release.py --write)
+          tag="v$version"
+          tip=$(git rev-parse origin/main)
+          if [[ "$tip" != "$GITHUB_SHA" ]]; then
+            # A retry may find the release commit already pushed.
+            [[ "$(git rev-parse -q --verify "$tag^{}" || true)" == "$tip" && "$(git rev-parse "$tip^")" == "$GITHUB_SHA" ]] || exit 0
+          elif ! git diff --quiet -- .version; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add .version package.json CHANGELOG.md
+            git commit -m "chore(release): $version [skip ci]"
+            git tag "$tag"
+            git push --atomic origin HEAD:main "refs/tags/$tag"
+            tip=$(git rev-parse HEAD)
+          else
+            echo "sha=$tip" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "sha=$tip" >> "$GITHUB_OUTPUT"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            tar -czf "dist/deltachat-wiki-$tag-site.tar.gz" -C build .
+            mv dist/deltachat-wiki.xdc "dist/deltachat-wiki-$tag.xdc"
+            gh release create "$tag" --verify-tag --generate-notes "dist/deltachat-wiki-$tag"*
+          fi
 
+  deploy:
+    needs: [build, release]
+    if: >-
+      always() && !cancelled() && needs.build.result == 'success' &&
+      (needs.release.result == 'skipped' || needs.release.outputs.sha != '') &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: build-output
+      - name: Check Cloudflare Pages access
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          bun -e '
+            const token = process.env.CLOUDFLARE_API_TOKEN?.trim();
+            const account = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
+            if (!token || !account) throw Error("Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN in Actions secrets");
+            const response = await fetch("https://api.cloudflare.com/client/v4/accounts/" + encodeURIComponent(account) + "/pages/projects/deltachat-wiki", {
+              headers: { Authorization: "Bearer " + token }
+            });
+            if (!response.ok) throw Error("Cloudflare Pages HTTP " + response.status + ". Check the account ID and token with Pages Edit access to deltachat-wiki.");
+          '
       - name: Deploy to Cloudflare Pages
         id: deploy
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy build --project-name deltachat-wiki --branch ${{ github.head_ref || github.ref_name }}
-
-      - name: Comment preview URL on PR
-        if: github.event_name == 'pull_request'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const url = '${{ steps.deploy.outputs.deployment-url }}';
-            const body = `🚀 **Preview deployed!**\n\n🔗 ${url}`;
-            
-            // Find existing bot comment
-            const { data: comments } = await github.rest.issues.listComments({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-            });
-            const existing = comments.find(c => c.body.includes('Preview deployed!'));
-            
-            if (existing) {
-              await github.rest.issues.updateComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                comment_id: existing.id,
-                body,
-              });
-            } else {
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body,
-              });
-            }
-
-  build-summary:
-    needs: [lint-and-build, semantic-release, deploy]
-    runs-on: ubuntu-latest
-    if: always()
-    steps:
-      - name: Generate Build Summary
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BRANCH: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || github.ref_name }}
+          SHA: ${{ needs.release.outputs.sha || github.event.pull_request.head.sha || github.sha }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          echo "## 🚀 Build Summary" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**Repository:** ${{ github.repository }}" >> $GITHUB_STEP_SUMMARY
-          echo "**Workflow:** ${{ github.workflow }}" >> $GITHUB_STEP_SUMMARY
-          echo "**Run ID:** ${{ github.run_id }}" >> $GITHUB_STEP_SUMMARY
-          echo "**Triggered by:** ${{ github.event_name }}" >> $GITHUB_STEP_SUMMARY
-
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "### ✅ Build Status" >> $GITHUB_STEP_SUMMARY
-          echo "| Job | Status |" >> $GITHUB_STEP_SUMMARY
-          echo "|-----|--------|" >> $GITHUB_STEP_SUMMARY
-          echo "| Lint & Build | ${{ needs.lint-and-build.result }} |" >> $GITHUB_STEP_SUMMARY
-          echo "| Semantic Release | ${{ needs.semantic-release.result }} |" >> $GITHUB_STEP_SUMMARY
-          echo "| Deploy | ${{ needs.deploy.result }} |" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "### 🔗 Links" >> $GITHUB_STEP_SUMMARY
-          echo "- [Workflow Run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})" >> $GITHUB_STEP_SUMMARY
-          echo "- [Repository](${{ github.server_url }}/${{ github.repository }})" >> $GITHUB_STEP_SUMMARY
+          set -euo pipefail
+          if [[ "$BRANCH" == main && "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$SHA" ]]; then
+            echo "Skipping superseded production build."
+            exit 0
+          fi
+          bun --bun run wrangler pages deploy build --project-name deltachat-wiki --branch "$BRANCH" --commit-hash "$SHA" | tee "$RUNNER_TEMP/pages.log"
+          if [[ "$BRANCH" == pr-* ]]; then
+            url=$(grep -Eo 'https://[a-z0-9-]+\.deltachat-wiki\.pages\.dev' "$RUNNER_TEMP/pages.log" | head -1)
+            comments="repos/$GITHUB_REPOSITORY/issues/${BRANCH#pr-}/comments"
+            id=$(gh api "$comments" --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- wiki-preview -->")))] | first | .id // empty')
+            body="<!-- wiki-preview --> Preview deployed! $url"
+            if [[ -n "$id" ]]; then
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" --silent
+            else
+              gh api -X POST "$comments" -f body="$body" --silent
+            fi
+          fi

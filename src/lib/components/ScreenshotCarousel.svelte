@@ -3,8 +3,8 @@
 	import type { Snippet } from 'svelte';
 	import { getI18n } from '$lib/i18n.svelte';
 
-	let { count, index = $bindable(0), children, zoomed = false, change }:
-		{ count: number; index?: number; children: Snippet; zoomed?: boolean; change?: () => void } = $props();
+	let { count, index = $bindable(0), children, zoomed = false, showCounter = true, change }:
+		{ count: number; index?: number; children: Snippet; zoomed?: boolean; showCounter?: boolean; change?: () => void } = $props();
 	const i18n = getI18n();
 	let start: PointerEvent | undefined;
 	let dragged = false;
@@ -50,12 +50,16 @@
 	{#if count > 1}
 		<button class="previous" aria-label={i18n.t('gallery_previous')} onclick={() => move(-1)}><ChevronLeft size={18}/></button>
 		<button class="next" aria-label={i18n.t('gallery_next')} onclick={() => move(1)}><ChevronRight size={18}/></button>
-		<span class="counter" aria-live="polite">{index + 1} / {count}</span>
+		{#if showCounter}<span class="counter" aria-live="polite">{index + 1} / {count}</span>{/if}
 	{/if}
 </div>
 
 <style>
 	.carousel { position: relative; width: 100%; height: 100%; min-height: 0; }
+	@media (prefers-reduced-motion: no-preference) {
+		.slides :global(img) { animation: slide-in 280ms cubic-bezier(.2,.7,.2,1); }
+	}
+	@keyframes slide-in { from { opacity: 0; transform: scale(.975); } }
 	.slides { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr); }
 	.swipeable { touch-action: pan-y pinch-zoom; user-select: none; }
 	button, .counter {

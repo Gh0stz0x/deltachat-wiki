@@ -9,6 +9,8 @@ order: 6
 
 Thank you for your interest in contributing to **deltachat.wiki**! This is an unofficial, community-driven documentation project for [Delta Chat](https://delta.chat), and every contribution helps make it better for everyone.
 
+You’re welcome to write on your own, use AI to help you edit, or submit AI-generated content. Before submitting, please check the facts, follow the steps yourself, and make sure the links work.
+
 This project is licensed under **GNU GPLv3 (Copyleft)** — you are free to use, modify, and share it.
 
 ---

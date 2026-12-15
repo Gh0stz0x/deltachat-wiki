@@ -2,7 +2,7 @@
     import LucideIcon from "./LucideIcon.svelte";
     import { getI18n } from "$lib/i18n.svelte";
 
-    let { title, description, icon, href, children } = $props();
+    let { title, description, icon, logo = "", href, children } = $props();
     const i18n = getI18n();
 
     // Build the link: if href starts with "/" use as-is, otherwise assume it's a docs slug
@@ -15,18 +15,26 @@
     );
 </script>
 
+{#snippet cardIcon()}
+    {#if logo}
+        <div class="tool-logo not-prose">
+            <img src={logo} alt="" width="48" height="48" />
+        </div>
+    {:else if icon}
+        <div class="tool-icon">
+            {#if typeof icon === "string" && icon.length > 2}
+                <LucideIcon name={icon} size={28} />
+            {:else}
+                {icon}
+            {/if}
+        </div>
+    {/if}
+{/snippet}
+
 {#if resolvedHref}
     <a class="tool-card" href={resolvedHref}>
         <div class="tool-card-inner">
-            {#if icon}
-                <div class="tool-icon">
-                    {#if typeof icon === "string" && icon.length > 2}
-                        <LucideIcon name={icon} size={28} />
-                    {:else}
-                        {icon}
-                    {/if}
-                </div>
-            {/if}
+            {@render cardIcon()}
             <h3 class="tool-title">{title}</h3>
             {#if description}
                 <p class="tool-description">{description}</p>
@@ -41,15 +49,7 @@
 {:else}
     <div class="tool-card">
         <div class="tool-card-inner">
-            {#if icon}
-                <div class="tool-icon">
-                    {#if typeof icon === "string" && icon.length > 2}
-                        <LucideIcon name={icon} size={28} />
-                    {:else}
-                        {icon}
-                    {/if}
-                </div>
-            {/if}
+            {@render cardIcon()}
             <h3 class="tool-title">{title}</h3>
             {#if description}
                 <p class="tool-description">{description}</p>
@@ -100,6 +100,15 @@
         align-items: center;
         text-align: center;
     }
+
+    .tool-logo {
+        margin-bottom: 1rem;
+        transition: transform 0.3s ease;
+    }
+
+    .tool-logo img { display: block; border-radius: 14px; object-fit: contain; }
+    .tool-logo img[src$="/chatmail.svg"] { background: white; padding: 5px; }
+    .tool-card:hover .tool-logo { transform: scale(1.1); }
 
     .tool-icon {
         width: 48px;

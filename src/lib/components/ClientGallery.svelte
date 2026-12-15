@@ -4,7 +4,7 @@
 	import { flip } from 'svelte/animate';
 	import { fade } from 'svelte/transition';
 	import { prefersReducedMotion } from 'svelte/motion';
-	import { clients, type Client } from '$lib/clients';
+	import { clients, maintainers, type Client } from '$lib/clients';
 	import { rankClients } from '$lib/clientRanking';
 	import GitHubStars from '$lib/components/GitHubStars.svelte';
 	import ScreenshotCarousel from './ScreenshotCarousel.svelte';
@@ -141,11 +141,19 @@
 		</div>
 		<div class="preview-info">
 			<div class="preview-title">
-				<strong dir="auto">{preview.client.name}</strong>
+				<a href={preview.client.website ?? preview.client.source} target="_blank" rel="noopener noreferrer">
+					<strong dir="auto">{preview.client.name}</strong>
+				</a>
 				<GitHubStars source={preview.client.source} />
 			</div>
 			<span><bdi>{preview.client.platforms.join(' · ')}</bdi></span>
-			<span>{i18n.t('client_publisher')} · <bdi>{preview.client.publisher}</bdi></span>
+			<span>
+				{i18n.t('client_publisher')} ·
+				{#each maintainers(preview.client) as person, i}
+					{#if i} · {/if}
+					<a href={person.url} target="_blank" rel="noopener noreferrer"><bdi>{person.name}</bdi></a>
+				{/each}
+			</span>
 		</div>
 	</div>
 {/if}
@@ -156,7 +164,7 @@
 			<button aria-pressed={filter === platform} onclick={() => selectPlatform(platform)}>
 				{#if filter === platform}<span class="highlight" bind:this={highlight}></span>{/if}
 				{@render platformIcon(platform, 16)}
-				{platform || i18n.t('gallery_all')}
+				<span class="filter-label">{platform || i18n.t('gallery_all')}</span>
 			</button>
 		{/each}
 	</div>
@@ -174,7 +182,7 @@
 					<ClientLogo {client} />
 					<span class="identity">
 						<strong dir="auto">{client.name}</strong>
-						<span class="platforms" dir="ltr">
+						<span class="platforms">
 							{#each client.platforms as platform}
 								<span role="img" aria-label={platform} title={platform}>{@render platformIcon(platform, 15)}</span>
 							{/each}
@@ -206,7 +214,7 @@
 		color: var(--text-muted);
 		font-size: 0.875rem;
 		padding: 0.4rem;
-		background: var(--bg-surface);
+		background: var(--bg-elevated);
 		border: 1px solid var(--border);
 		border-radius: 0.9rem;
 		box-shadow: 0 12px 36px rgb(0 0 0 / 28%);
@@ -228,6 +236,8 @@
 		line-height: 1.4;
 		overflow-wrap: anywhere;
 	}
+	.preview-info a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 0.2em; }
+	.preview-info a:is(:hover, :focus-visible) { color: var(--primary); text-decoration-color: currentColor; }
 	.preview-title {
 		display: flex;
 		align-items: center;
@@ -256,11 +266,22 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.35rem;
-		margin-bottom: 1.4rem;
 	}
 	.platform-icon { width: 1em; height: 1em; margin: 0; }
 	span.platform-icon { background: currentColor; }
-	.filters { position: relative; isolation: isolate; }
+	.filters {
+		position: sticky;
+		top: calc(var(--header-height) + var(--subnav-height));
+		z-index: 20;
+		background: var(--bg);
+		padding-block: 0.6rem;
+		margin-block: -0.6rem 0.8rem;
+	}
+	.filter-label { line-height: 1; }
+	.filter-label:not(:lang(fa)) { text-box: trim-both cap alphabetic; }
+	@media (max-width: 760px) {
+		.filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+	}
 	.highlight {
 		position: absolute;
 		inset: 0;
@@ -273,6 +294,7 @@
 	.filters button {
 		position: relative;
 		font-weight: 600;
+		min-height: 2.125rem;
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;

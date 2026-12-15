@@ -1,61 +1,51 @@
-/* Shabnam font — served locally for webxdc CSP compatibility */
-@font-face {
-  font-family: 'Shabnam';
-  src: url('/fonts/shabnam/Shabnam.woff2') format('woff2');
-  font-weight: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Shabnam';
-  src: url('/fonts/shabnam/Shabnam-Bold.woff2') format('woff2');
-  font-weight: bold;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Shabnam';
-  src: url('/fonts/shabnam/Shabnam-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Shabnam';
-  src: url('/fonts/shabnam/Shabnam-Light.woff2') format('woff2');
-  font-weight: 300;
-  font-display: swap;
-}
+/* Bundled locally so the wiki also works offline in Webxdc. */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/vazirmatn';
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
 :root {
-  --bg: #0b101b;
-  --bg-surface: #0d1220;
-  --bg-sidebar: #0b101b;
-  --border: rgba(255, 255, 255, 0.05);
-  --text: #ffffff;
+  --bg: #090e17;
+  --bg-surface: #111827;
+  --bg-sidebar: #090e17;
+  --border: #243044;
+  --text: #f8fafc;
+  --text-body: #cbd5e1;
+  --bg-elevated: #182233;
   --text-muted: #94a3b8;
-  --primary: #43d380; /* Refined Anaconda Green */
-  --primary-rgb: 67, 211, 128;
-  --primary-fg: #0b101b;
-  --primary-glow: rgba(67, 211, 128, 0.1);
+  --primary: #34d399;
+  --primary-rgb: 52, 211, 153;
+  --primary-fg: #090e17;
+  --primary-glow: rgba(52, 211, 153, 0.1);
   --accent: #13d3ba;
   --scrollbar-bg: #020617;
   --scrollbar-thumb: #1e293b;
   --scrollbar-hover: #334155;
-  --font-sans: 'Shabnam', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --wiki-font: 'Inter Variable';
+  --font-sans: var(--wiki-font), ui-sans-serif, system-ui, sans-serif;
 }
+
+:root:lang(es) { --wiki-font: 'DM Sans Variable'; }
+:root:lang(ru) { --wiki-font: 'Manrope Variable'; }
+:root:lang(fa) { --wiki-font: 'Vazirmatn Variable'; }
 
 [data-theme="light"] {
   --bg: #ffffff;
   --bg-surface: #f8fafc;
   --bg-sidebar: #f8fafc;
-  --border: rgba(0, 0, 0, 0.08);
-  --text: #0b101b;
-  --text-muted: #64748b;
-  --primary: #008a56;
-  --primary-rgb: 0, 138, 86;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-body: #334155;
+  --bg-elevated: #f1f5f9;
+  --accent: #0e7490;
+  --text-muted: #596b82;
+  --primary: #047857;
+  --primary-rgb: 4, 120, 87;
   --primary-fg: #ffffff;
-  --primary-glow: rgba(0, 138, 86, 0.05);
+  --primary-glow: rgba(4, 120, 87, 0.05);
   --scrollbar-bg: #f1f5f9;
   --scrollbar-thumb: #cbd5e1;
   --scrollbar-hover: #94a3b8;
@@ -67,7 +57,7 @@ html {
 
 body {
   background-color: var(--bg);
-  color: var(--text);
+  color: var(--text-body);
   font-family: var(--font-sans);
   margin: 0;
   min-height: 100vh;
@@ -75,6 +65,7 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
+  color: var(--text);
   scroll-margin-top: 120px; /* Adjust based on header height + buffer */
 }
 

@@ -5,6 +5,7 @@ category: servers
 ---
 
 <script>
+  import CmrelayLinks from '$lib/components/CmrelayLinks.svelte';
   import ToolCard from '$lib/components/ToolCard.svelte';
   import ToolGrid from '$lib/components/ToolGrid.svelte';
 </script>
@@ -19,15 +20,20 @@ category: servers
   <ToolCard
     title="رله Chatmail"
     description="یک رله ایمیل سبک و فوق‌سریع که به‌طور خاص برای دلتاچت طراحی شده است. عالی برای جوامع و گروه‌های کوچک."
-    icon="Zap"
+    logo="/servers/chatmail.svg"
     href="servers/chatmail/overview"
   />
   <ToolCard
     title="Madmail"
     description="یک سرور ایمیل کامل با پیکربندی صفر و تمرکز بر سادگی، حریم خصوصی و عملکرد."
-    icon="Shield"
+    logo="/servers/madmail.png"
     href="servers/madmail/overview"
   />
+</ToolGrid>
+
+<CmrelayLinks />
+
+<ToolGrid cols={1}>
   <ToolCard
     title="سرویس‌دهنده‌های ایمیل"
     description="دلتاچت تقریباً با هر سرویس‌دهنده ایمیل موجود کار می‌کند. یاد بگیرید چطور بهترین گزینه را انتخاب کنید."

@@ -44,9 +44,9 @@
 				<span class="icon" aria-hidden="true" style:background-color={icon[1]}
 					style:mask={'url(/clients/technology/' + icon[0] + '.svg) center / contain no-repeat'}></span>
 			{:else if name === 'ncurses'}
-				<Terminal size={18} />
+				<Terminal size={15} />
 			{:else}
-				<Boxes size={18} />
+				<Boxes size={15} />
 			{/if}
 			<span class="label">{name}</span>
 		</span>
@@ -54,13 +54,13 @@
 </span>
 
 <style>
-	.technologies { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
-	.technology { display: inline-flex; align-items: center; gap: 0.4rem; }
+	.technologies { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+	.technology { display: inline-flex; align-items: center; gap: 0.38rem; font-size: 0.825rem; padding: 0.375rem 0.55rem; background: var(--bg); border: 1px solid var(--border); border-radius: 0.55rem; }
 	/* Center the visible capital letters against both SVG and masked icons. */
 	.label { line-height: 1.25; text-box: trim-both cap alphabetic; }
 	@supports not (text-box: trim-both cap alphabetic) {
 		.label { position: relative; top: 0.125em; }
 	}
-	.icon { width: 1.125rem; height: 1.125rem; }
+	.icon { width: 0.94rem; height: 0.94rem; }
 	.technologies:lang(fa) { justify-content: flex-end; }
 </style>

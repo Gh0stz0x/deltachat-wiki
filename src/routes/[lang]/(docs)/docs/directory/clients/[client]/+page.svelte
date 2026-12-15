@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { ArrowLeft, ArrowUpRight, Download, Globe, Maximize2 } from '@lucide/svelte';
 	import { activity } from '$lib/clientStars.json';
+	import { maintainers } from '$lib/clients';
 	import { cores } from '$lib/clientCores';
 	import TechnologyList from '$lib/components/TechnologyList.svelte';
 	import GitHubStars from '$lib/components/GitHubStars.svelte';
@@ -38,10 +39,6 @@
 		return format.format(-days, 'day');
 	}
 
-	const developers = $derived(client.developers ?? [{
-		name: client.publisher,
-		url: new URL('/' + new URL(client.source).pathname.split('/')[1], client.source).href
-	}]);
 	const hosts: Record<string, string> = {
 		'github.com': 'GitHub',
 		'gitlab.com': 'GitLab',
@@ -87,8 +84,13 @@
 				{/if}
 				{#if client.download}
 					<a target="_blank" rel="noopener noreferrer" class="download" href={client.download}>
-						<Download size={20} aria-hidden="true" />
-						<span class="source-label">{i18n.t(client.appStore ? 'client_all_downloads' : 'client_download')}</span>
+						{#if client.download.startsWith('https://open-store.io/')}
+							<img class="openstore-icon" src="/clients/stores/openstore.svg" alt="" />
+							<span class="source-label">OpenStore</span>
+						{:else}
+							<Download size={20} aria-hidden="true" />
+							<span class="source-label">{i18n.t(client.appStore ? 'client_all_downloads' : 'client_download')}</span>
+						{/if}
 						<ArrowUpRight size={18} />
 					</a>
 				{/if}
@@ -100,13 +102,15 @@
 			<ClientStatus {client} />
 			{#if images.length}
 			<figure>
-				<ScreenshotCarousel count={images.length} bind:index={slide}>
+				<ScreenshotCarousel count={images.length} bind:index={slide} showCounter={false}>
 				<button class="preview" aria-label={i18n.t('gallery_zoom')} onclick={() => viewer?.open()}>
-					<img src={images[slide]} alt={client.name} draggable="false" />
+					{#key slide}<img src={images[slide]} alt={client.name} draggable="false" />{/key}
 					<span><Maximize2 size={18} /></span>
 				</button>
 				</ScreenshotCarousel>
-			<figcaption>{i18n.t('gallery_credit')} <a target="_blank" rel="noopener noreferrer" href={slide === 0 && client.screenshotSource ? client.screenshotSource : client.source}>{slide === 0 && client.screenshotSource?.includes('chatmail.at') ? 'Chatmail' : client.publisher}</a></figcaption>
+			<figcaption><span>{i18n.t('gallery_credit')} <a target="_blank" rel="noopener noreferrer" href={slide === 0 && client.screenshotSource ? client.screenshotSource : client.source}>{slide === 0 && client.screenshotSource?.includes('chatmail.at') ? 'Chatmail' : client.publisher}</a></span>
+				{#if images.length > 1}<span dir="ltr" aria-live="polite">{slide + 1} / {images.length}</span>{/if}
+			</figcaption>
 			</figure>
 			{/if}
 			<h2>{i18n.t('client_features')}</h2>
@@ -136,7 +140,7 @@
 						<dd dir="ltr">
 							{#if key === 'publisher'}
 								<div class="developers">
-									{#each developers as developer}
+									{#each maintainers(client) as developer}
 										<a href={developer.url} target="_blank" rel="noopener noreferrer">
 											{developer.name} <ArrowUpRight size={15} />
 										</a>
@@ -202,12 +206,14 @@
 	.stores a { width: 9.5rem; max-width: 100%; border-radius: 0.5rem; }
 	.stores img { height: auto; border-radius: 0; }
 	.stores a:hover { outline: 2px solid var(--primary); }
+	.openstore-icon { width: 1.4rem; height: 1.4rem; border-radius: 0; }
 	.store-icon { width: 1.25rem; height: 1.25rem; background: currentColor; mask: url(/clients/technology/appstore.svg) center / contain no-repeat; }
 	.download { background: var(--primary); color: var(--primary-fg); padding: 0.8rem 1.2rem; border-radius: 0.8rem; }
 	.columns { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: start; }
 	section, figure { border-radius: 1.2rem; padding: 1.5rem; border: 1px solid var(--border); background: var(--bg-surface); color: var(--text); }
 	figure { margin-bottom: 1.75rem; padding: 1rem; }
 	figcaption, dt { font-size: 0.875rem; }
+	figcaption { display: flex; justify-content: space-between; gap: 0.5rem; font-variant-numeric: tabular-nums; }
 	figcaption a { display: inline; }
 	.preview { aspect-ratio: 1.5; position: relative; cursor: zoom-in; width: 100%; }
 	.preview span { position: absolute; bottom: 0.6rem; inset-inline-end: 0.6rem; background: #101725db; color: white; padding: 0.5rem; border-radius: 0.5rem; }

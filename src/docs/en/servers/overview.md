@@ -5,6 +5,7 @@ category: servers
 ---
 
 <script>
+  import CmrelayLinks from '$lib/components/CmrelayLinks.svelte';
   import ToolCard from '$lib/components/ToolCard.svelte';
   import ToolGrid from '$lib/components/ToolGrid.svelte';
 </script>
@@ -19,15 +20,20 @@ Delta Chat works with standard email servers, but we also provide specialized se
   <ToolCard
     title="Chatmail Relay"
     description="A lightweight, ultra-fast email relay designed specifically for Delta Chat. Perfect for communities and small groups."
-    icon="Zap"
+    logo="/servers/chatmail.svg"
     href="servers/chatmail/overview"
   />
   <ToolCard
     title="Madmail"
     description="A full-featured, zero-configuration mail server with a focus on simplicity, privacy, and performance."
-    icon="Shield"
+    logo="/servers/madmail.png"
     href="servers/madmail/overview"
   />
+</ToolGrid>
+
+<CmrelayLinks />
+
+<ToolGrid cols={1}>
   <ToolCard
     title="Email Providers"
     description="Delta Chat works with almost any existing email provider. Learn how to choose the right one for you."

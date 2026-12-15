@@ -11,11 +11,11 @@ This is **deltachat.wiki**, an unofficial documentation website for Delta Chat b
 - **Language**: TypeScript
 - **Package Manager**: Bun
 - **Deployment**: Cloudflare Pages + Webxdc (.xdc) package
-- **Versioning**: semantic-release (automated from commit messages)
+- **Versioning**: `scripts/release.py` (automated from commit messages)
 
 ## Commit Convention
 
-This project uses **Conventional Commits** with **semantic-release**. Commit messages directly control versioning and changelog generation.
+This project uses **Conventional Commits** with **`scripts/release.py`**. Commit messages directly control versioning and changelog generation.
 
 ### Commit Format
 

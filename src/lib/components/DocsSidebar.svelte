@@ -4,6 +4,11 @@
     import { ChevronRight, ChevronDown, ArrowLeft } from "@lucide/svelte";
     import { slide } from "svelte/transition";
 
+    const serverLogos: Record<string, string> = {
+        "servers/chatmail/overview": "/servers/chatmail.svg",
+        "servers/madmail/overview": "/servers/madmail.png",
+    };
+
     interface SidebarItem {
         title: string;
         slug?: string;
@@ -55,7 +60,7 @@
 
         const configParts = configPath.split("/");
         // Only show back button if the config is loaded from a deep path
-        // e.g. "servers/madmail" or "servers/madmail/technical" but NOT "servers"
+        // e.g. "servers/madmail" but NOT "servers"
         if (configParts.length < 2) {
             parentInfo = null;
             return;
@@ -70,7 +75,7 @@
             parentLabel.charAt(0).toUpperCase() + parentLabel.slice(1);
 
         parentInfo = {
-            name: parentName,
+            name: parentPath === "servers" ? i18n.t("subnav_servers") : parentName,
             path: parentPath,
         };
     });
@@ -154,6 +159,7 @@
                                         {:else}
                                             <button
                                                 class="group-header-btn"
+                                                aria-expanded={!!expandedGroups[node.title]}
                                                 onclick={() =>
                                                     toggleGroup(node.title)}
                                             >
@@ -166,6 +172,7 @@
                                         {#if node.items.length > 0}
                                             <button
                                                 class="group-chevron"
+                                                aria-expanded={!!expandedGroups[node.title]}
                                                 class:expanded={expandedGroups[
                                                     node.title
                                                 ]}
@@ -209,7 +216,12 @@
                                         onNavigate();
                                     }}
                                 >
-                                    <span>{node.title}</span>
+                                    <span class="drilldown-label">
+                                        {#if node.slug && serverLogos[node.slug]}
+                                            <img src={serverLogos[node.slug]} alt="" width="16" height="16" />
+                                        {/if}
+                                        <span>{node.title}</span>
+                                    </span>
                                     <ChevronRight
                                         size={14}
                                         class="drilldown-chevron"
@@ -259,8 +271,17 @@
         }
     }
 
+    /* Center visible letters independently of the font's extra line spacing. */
+    .back-button > span:not(:lang(fa)),
+    .sidebar-link:not(.drilldown) > span:not(:lang(fa)),
+    .drilldown-label > span:not(:lang(fa)),
+    .group-title:not(:lang(fa)) {
+        text-box: trim-both cap alphabetic;
+    }
+
     /* --- Back Button --- */
     .back-button {
+        min-height: 2.375rem;
         display: flex;
         align-items: center;
         gap: 0.5rem;
@@ -300,6 +321,7 @@
 
     .group-header-btn,
     .group-header-link {
+        min-height: 2rem;
         flex: 1;
         display: flex;
         align-items: center;
@@ -378,6 +400,7 @@
 
     /* --- Sidebar Links --- */
     .sidebar-link {
+        min-height: 2rem;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -405,6 +428,23 @@
         background: rgba(var(--primary-rgb, 59, 130, 246), 0.1);
         font-weight: 600;
         border-inline-start-color: var(--primary);
+    }
+
+    .drilldown-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .drilldown-label img {
+        margin-inline-start: -1.4rem;
+        border-radius: 0.25rem;
+        flex: none;
+    }
+
+    .drilldown-label img[src$="/chatmail.svg"] {
+        background: white;
+        padding: 1px;
     }
 
     /* --- Drilldown specific --- */

@@ -5,6 +5,7 @@ category: серверы
 ---
 
 <script>
+  import CmrelayLinks from '$lib/components/CmrelayLinks.svelte';
   import ToolCard from '$lib/components/ToolCard.svelte';
   import ToolGrid from '$lib/components/ToolGrid.svelte';
 </script>
@@ -19,15 +20,20 @@ Delta Chat работает со стандартными почтовыми с�
   <ToolCard
     title="Реле Chatmail"
     description="Легковесное и сверхбыстрое почтовое реле, созданное специально для Delta Chat. Идеально подходит для сообществ и небольших групп."
-    icon="Zap"
+    logo="/servers/chatmail.svg"
     href="servers/chatmail/overview"
   />
   <ToolCard
     title="Madmail"
     description="Полнофункциональный почтовый сервер с нулевой конфигурацией, ориентированный на простоту, приватность и производительность."
-    icon="Shield"
+    logo="/servers/madmail.png"
     href="servers/madmail/overview"
   />
+</ToolGrid>
+
+<CmrelayLinks />
+
+<ToolGrid cols={1}>
   <ToolCard
     title="Почтовые провайдеры"
     description="Delta Chat работает почти с любым существующим почтовым провайдером. Узнайте, как выбрать подходящий именно вам."

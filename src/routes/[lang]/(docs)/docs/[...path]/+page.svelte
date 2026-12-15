@@ -5,6 +5,7 @@
 	import { page } from "$app/state";
 	import LucideIcon from "$lib/components/LucideIcon.svelte";
 	import BuildingDevelopmentBanner from "$lib/components/BuildingDevelopmentBanner.svelte";
+	import DocumentSkeleton from "$lib/components/DocumentSkeleton.svelte";
 	import SEO from "$lib/components/SEO.svelte";
 
 	import { browser } from "$app/environment";
@@ -109,16 +110,14 @@
 				<pre><code>{rawMarkdown}</code></pre>
 			</div>
 		{:else}
-			<div class="loading-doc">
-				<p>Loading raw markdown...</p>
-			</div>
+			<DocumentSkeleton />
 		{/if}
 	{:else if browser}
 		{#key data.lang + "/" + data.slug}
 			<Doc />
 		{/key}
 	{:else}
-		<div class="loading-doc"><p>Loading document...</p></div>
+		<DocumentSkeleton directory={data.slug === "directory/overview"} />
 	{/if}
 
 	{#if !isMarkdownMode && !zen.active && data.slug}
@@ -191,13 +190,6 @@
 		animation: fadeIn 0.4s ease-out;
 	}
 
-	.loading-doc {
-		display: flex;
-		justify-content: center;
-		padding: 4rem;
-		color: var(--text-muted);
-	}
-
 	@keyframes fadeIn {
 		from {
 			opacity: 0;
@@ -210,10 +202,10 @@
 	}
 
 	:global(.prose) {
-		color: var(--text);
+		color: var(--text-body);
 		font-size: 1rem;
 		line-height: 1.75;
-		--tw-prose-body: var(--text);
+		--tw-prose-body: var(--text-body);
 		--tw-prose-headings: var(--text);
 		--tw-prose-lead: var(--text-muted);
 		--tw-prose-links: var(--primary);

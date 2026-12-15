@@ -395,7 +395,7 @@
     .search-modal {
         width: 100%;
         max-width: 640px;
-        background: var(--bg-surface);
+        background: var(--bg-elevated);
         border: 1px solid var(--border);
         border-radius: 16px;
         box-shadow:

@@ -8,6 +8,7 @@
         Menu,
         X,
         Github,
+        Star,
         Sun,
         Moon,
         Focus,
@@ -25,6 +26,24 @@
 
     let { children } = $props();
     const i18n = getI18n();
+
+    // Last verified count for offline visits and GitHub rate limits.
+    let wikiStars = $state(16);
+    onMount(() => {
+        const controller = new AbortController();
+        const repo = new URL(config.wiki.github).pathname;
+        fetch(`https://api.github.com/repos${repo}`, {
+            signal: controller.signal,
+            referrerPolicy: "no-referrer",
+        }).then(async response => {
+            if (!response.ok) return;
+            const { stargazers_count } = await response.json();
+            if (Number.isSafeInteger(stargazers_count) && stargazers_count >= 0) {
+                wikiStars = stargazers_count;
+            }
+        }).catch(() => { /* Keep the fallback when GitHub is unavailable. */ });
+        return () => controller.abort();
+    });
 
     let showLangModal = $state(false);
     let showSearch = $state(false);
@@ -79,6 +98,14 @@
     });
 
     let currentSlug = $derived(page.params.client ? "directory/clients/" + page.params.client : page.params.path);
+    const isRelay = $derived(currentSlug === "servers/chatmail/overview");
+    const showMailArt = $derived(
+        (isRelay || currentSlug === "servers/madmail/overview") &&
+        !zen.active && !page.url.searchParams.has("markdown")
+    );
+    const serverSection = $derived(
+        currentSlug?.startsWith("servers/") && !zen.active && !page.url.searchParams.has("markdown")
+    );
     const directory = $derived(currentSlug?.startsWith("directory/"));
 
     let headings = $state<{ id: string; html: string; level: number }[]>([]);
@@ -225,6 +252,18 @@
 
                 <div class="header-right">
                     <div class="header-actions">
+                        <a
+                            href={config.wiki.github}
+                            class="action-btn wiki-stars"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={i18n.t("star_wiki")}
+                            aria-label={`${i18n.t("star_wiki")} · ${wikiStars.toLocaleString(i18n.lang)} ${i18n.t("client_stars")}`}
+                        >
+                            <Github size={20} />
+                            <span><Star size={14} fill="currentColor" />{wikiStars.toLocaleString(i18n.lang)}</span>
+                        </a>
+
                         <button
                             class="action-btn"
                             onclick={() => theme.toggle()}
@@ -254,15 +293,6 @@
                         >
                             <Languages size={20} />
                         </button>
-
-                        <a
-                            href={config.wiki.github}
-                            class="action-btn"
-                            target="_blank"
-                            title="GitHub"
-                        >
-                            <Github size={20} />
-                        </a>
                     </div>
                 </div>
             </div>
@@ -288,7 +318,9 @@
         </nav>
     {/if}
 
-    <div class="docs-container" class:directory>
+    <div class="docs-container" class:directory class:server-overview={serverSection}>
+        <div class="mail-art" class:visible={serverSection} class:featured={showMailArt}
+            class:relay={currentSlug?.startsWith("servers/chatmail/")} aria-hidden="true"></div>
         <!-- Sidebar -->
         {#if !zen.active && !directory}
             <aside class="docs-sidebar" class:open={isMobileSidebarOpen}>
@@ -302,6 +334,10 @@
         <!-- Main Content Area -->
         <main class="docs-main">
             <div class="content-wrapper">
+                {#if showMailArt}
+                    <img class="mail-icon" class:chatmail-logo={isRelay}
+                        src={isRelay ? "/servers/chatmail.svg" : "/servers/madmail.png"} alt="" />
+                {/if}
                 {#if !zen.active && !directory}
                     <div class="content-top-actions">
                         <Breadcrumbs />
@@ -496,8 +532,6 @@
     .header-actions {
         display: flex;
         gap: 1rem;
-        border-inline-start: 1px solid rgba(255, 255, 255, 0.1);
-        padding-inline-start: 1rem;
     }
 
     .action-btn {
@@ -514,6 +548,30 @@
     .action-btn:hover {
         color: var(--text);
     }
+
+    .wiki-stars {
+        gap: .45rem;
+        padding: .375rem .75rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--text) 5%, transparent);
+        text-decoration: none;
+    }
+    .wiki-stars:is(:hover, :focus-visible) { border-color: var(--primary); }
+    @media (max-width: 600px) {
+        .wiki-stars { padding-inline: .45rem; gap: .25rem; }
+    }
+    .wiki-stars span {
+        display: inline-flex;
+        align-items: center;
+        gap: .25rem;
+        color: var(--text);
+        font-size: .875rem;
+        font-weight: 650;
+        line-height: 1;
+    }
+    .wiki-stars span :global(svg) { color: #e9aa1c; }
+    .wiki-stars:is(:hover, :focus-visible) span { color: var(--primary); }
 
     /* Sub-nav */
     .docs-subnav {
@@ -600,6 +658,8 @@
 
     /* Layout Container */
     .docs-container {
+        position: relative;
+        isolation: isolate;
         display: flex;
         flex: 1;
         max-width: 1600px;
@@ -647,6 +707,64 @@
         min-width: 0;
         overflow-wrap: break-word;
         word-wrap: break-word;
+    }
+
+    .server-overview .content-wrapper {
+        position: relative;
+        padding-top: 1rem;
+    }
+
+    .mail-art {
+        position: absolute;
+        z-index: -1;
+        pointer-events: none;
+        inset: 0 0 auto;
+        height: min(37rem, 100%);
+        opacity: 0;
+        color: var(--primary);
+        --mail-glow: color-mix(in srgb, currentColor 12%, transparent);
+        background:
+            radial-gradient(ellipse at 85% 20%, var(--mail-glow), transparent 68%),
+            linear-gradient(125deg, var(--mail-glow), var(--bg-surface));
+        mask-image: linear-gradient(black 12%, transparent);
+    }
+
+    .mail-art.visible { opacity: .42; }
+    .mail-art.featured { opacity: 1; }
+    .mail-art.relay { color: #479cde; }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .mail-art { transition: opacity 420ms ease, color 420ms ease; }
+        .mail-icon { animation: reveal-logo 400ms ease-out; }
+        @keyframes reveal-logo { from { opacity: 0; translate: 0 6px; } }
+    }
+
+    .mail-art::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(currentColor 0.9px, transparent 1px) 0 0 / 16px 16px;
+        mask-image: linear-gradient(90deg, transparent 32%, black);
+        opacity: 0.19;
+    }
+
+    .mail-icon {
+        position: absolute;
+        color: var(--primary);
+        pointer-events: none;
+        z-index: -1;
+        width: min(24%, 6rem);
+        inset-inline-end: 10%;
+        top: 4rem;
+        opacity: 0.45;
+    }
+
+    .chatmail-logo { opacity: .32; }
+    :global([data-theme="dark"]) .chatmail-logo { filter: brightness(0) invert(1); }
+    .mail-art:dir(rtl) { transform: scaleX(-1); }
+
+    @media (max-width: 600px) {
+        .mail-icon { top: 6rem; }
     }
 
     /* TOC */
@@ -787,7 +905,6 @@
 
         .header-actions {
             gap: 0.5rem;
-            padding-inline-start: 0.5rem;
         }
     }
 
@@ -809,8 +926,6 @@
 
         .header-actions {
             gap: 0.35rem;
-            border: none;
-            padding-inline-start: 0;
         }
     }
 

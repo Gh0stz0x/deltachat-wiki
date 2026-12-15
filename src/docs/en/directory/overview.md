@@ -17,5 +17,3 @@ order: 100
 </div>
 
 Some projects are experimental. Check the latest release and supported features before switching.
-
-Building a web client? **MadCore** is a JavaScript library from [The Mad Org](https://github.com/themadorg) for building Delta Chat-compatible messaging apps in the browser.

@@ -4,7 +4,7 @@
 
 ### CRITICAL: Commit Type Rules
 
-This project uses semantic-release. Commit types directly affect versioning:
+This project uses `scripts/release.py`. Commit types directly affect versioning:
 
 - **`feat`** → MINOR bump (1.x.0) — **ONLY** for significant new features
 - **`fix`** → PATCH bump (1.0.x) — for everything else (bug fixes, refactors, styling, translations, small improvements)

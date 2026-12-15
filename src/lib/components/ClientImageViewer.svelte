@@ -12,7 +12,7 @@
 	let carousel = $state<ScreenshotCarousel>();
 	let dialog: HTMLDialogElement;
 	let stage: HTMLDivElement;
-	let image: HTMLImageElement;
+	let image = $state<HTMLImageElement>()!;
 	let zoom = $state(1);
 	let ratio = $state(1);
 	let fittedWidth = $state(0);
@@ -61,7 +61,7 @@
 				style:width={zoom > 1 ? fittedWidth * zoom + 'px' : `min(94vw, 80rem, (100dvh - 9.5rem) * ${ratio})`}
 				aria-label={i18n.t(zoom === 1 ? 'gallery_zoom' : 'gallery_fit')}
 				onclick={() => changeZoom(zoom === 1 ? 2 : 1)}>
-				<img bind:this={image} onload={() => ratio = image.naturalWidth / image.naturalHeight} src={images[index]} alt={client.name} draggable="false" />
+				{#key index}<img bind:this={image} onload={() => ratio = image.naturalWidth / image.naturalHeight} src={images[index]} alt={client.name} draggable="false" />{/key}
 			</button>
 		</div>
 		</ScreenshotCarousel>

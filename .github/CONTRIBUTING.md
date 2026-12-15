@@ -205,7 +205,7 @@ This project uses an automated CI/CD pipeline with **semantic versioning**.
 
 - Every push to `main` and `dev`, and every PR targeting `main`, triggers the **CI Pipeline** (`.github/workflows/ci.yml`).
 - The pipeline runs **type checking**, **builds the site**, and **builds the Webxdc (.xdc) package**.
-- On pushes to `main`, if the commits contain version-bumping changes, **semantic-release** automatically:
+- On pushes to `main`, if the commits contain version-bumping changes, **`scripts/release.py`** automatically:
   1. Determines the next version number from your commit messages
   2. Generates a `CHANGELOG.md`
   3. Creates a **GitHub Release** with the `.xdc` file and static site tarball as downloadable assets
@@ -219,7 +219,7 @@ We use [Conventional Commits](https://www.conventionalcommits.org/). Your commit
 |--------|-------------|---------|
 | `fix:` | Patch (`0.0.x`) | `fix: correct typo in encryption guide` |
 | `feat:` | Minor (`0.x.0`) | `feat: add German language support` |
-| `feat!:` or `BREAKING CHANGE:` | Major (`x.0.0`) | `feat!: redesign navigation structure` |
+| `feat!:` or `BREAKING CHANGE:` | Minor by default, major with `--allow-major` | `feat!: redesign navigation structure` |
 | `docs:` | No release | `docs: update contributing guide` |
 | `chore:` | No release | `chore: update dependencies` |
 | `i18n:` | No release* | `i18n: add Russian translation for bot section` |

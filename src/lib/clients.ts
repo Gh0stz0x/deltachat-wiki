@@ -36,3 +36,11 @@ export const clients = Object.entries(profiles).map(([path, client]) => {
 	if (path !== `./clients/${client.slug}.json`) throw new Error(`Client slug does not match ${path}`);
 	return client;
 });
+
+export function maintainers(client: Client) {
+	const owner = new URL(client.source);
+	return client.developers ?? [{
+		name: client.publisher,
+		url: new URL('/' + owner.pathname.split('/')[1], owner).href
+	}];
+}

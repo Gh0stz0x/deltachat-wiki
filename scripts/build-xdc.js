@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Build script to package the static site as a Webxdc (.xdc) file.
  * 
@@ -92,7 +92,7 @@ for (const f of ['manifest.toml', 'icon.png']) {
 const manifestPath = join(XDC_STAGE, 'manifest.toml');
 if (existsSync(manifestPath)) {
     let version = '0.0.0';
-    // Prefer .version file (written by semantic-release in CI)
+    // Prefer .version file (written by scripts/release.py in CI)
     const versionFile = join(ROOT, '.version');
     if (existsSync(versionFile)) {
         version = readFileSync(versionFile, 'utf-8').trim();
@@ -313,7 +313,7 @@ try {
     console.log(`\n✅ Webxdc built successfully!`);
     console.log(`   📄 ${xdcPath}`);
     console.log(`   📏 ${sizeMB} MB`);
-    console.log(`\n   Test: npx @webxdc/webxdc-dev run ${xdcPath}`);
+    console.log(`\n   Test: bunx --bun @webxdc/webxdc-dev run ${xdcPath}`);
     console.log(`   Send this .xdc file in Delta Chat to use it as offline documentation.`);
 } catch (err) {
     console.error('❌ Failed:', err.message);
