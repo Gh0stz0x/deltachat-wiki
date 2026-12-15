@@ -74,6 +74,7 @@
 
 <style>
     .pages-layout {
+        --nav-height: 64px;
         display: flex;
         flex-direction: column;
         min-height: 100vh;
@@ -87,7 +88,7 @@
         position: sticky;
         top: 0;
         z-index: 50;
-        height: 64px;
+        height: var(--nav-height);
         display: flex;
         align-items: center;
         transition:
@@ -237,5 +238,14 @@
 
     .main-content {
         flex: 1;
+    }
+    @media (max-width: 480px) {
+        .nav-content {
+            padding: 0 1rem;
+        }
+
+        .links {
+            display: none;
+        }
     }
 </style>

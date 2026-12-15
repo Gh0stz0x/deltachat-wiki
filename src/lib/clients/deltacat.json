@@ -1,0 +1,21 @@
+{
+  "slug": "deltacat",
+  "name": "DeltaCat",
+  "publisher": "aylen384",
+  "platforms": [
+    "Desktop"
+  ],
+  "core": "chatmail",
+  "integration": "deltachat-rpc-server (JSON-RPC)",
+  "logo": "/clients/logos/deltacat.svg",
+  "requirements": "Python 3.10+ · PySide6 6.8+ · deltachat-rpc-server",
+  "stack": "Python · Qt · QML",
+  "license": "GPL-3.0",
+  "source": "https://github.com/aylen384/deltacat",
+  "features": [
+    "invite",
+    "camera",
+    "rpc"
+  ],
+  "screenshots": []
+}

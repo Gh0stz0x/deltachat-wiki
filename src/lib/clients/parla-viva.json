@@ -1,0 +1,24 @@
+{
+  "slug": "parla-viva",
+  "name": "Parla Viva",
+  "publisher": "acam-infra",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+  ],
+  "core": "chatmail",
+  "integration": "deltachat-rpc-server (JSON-RPC)",
+  "logo": "/clients/logos/parla-viva.png",
+  "packages": "ZIP · tar.gz",
+  "stack": "Go · Viva",
+  "license": "Apache-2.0",
+  "source": "https://github.com/acam-infra/parla-viva",
+  "download": "https://github.com/acam-infra/parla-viva/releases",
+  "features": [
+    "gpu",
+    "notify",
+    "backup"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "wp81",
+  "name": "DeltaChat WP8.1",
+  "publisher": "Symnok",
+  "platforms": [
+    "Windows Mobile"
+  ],
+  "core": "wp81",
+  "integration": "C#",
+  "logo": "/clients/logos/wp81.png",
+  "requirements": "Windows Phone 8.1",
+  "stack": "C#",
+  "source": "https://github.com/Symnok/DeltaChatWP8.1",
+  "features": [
+    "wp",
+    "sparse"
+  ],
+  "screenshots": []
+}

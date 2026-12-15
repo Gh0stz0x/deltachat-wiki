@@ -1,0 +1,33 @@
+{
+  "slug": "piirit",
+  "name": "Piirit",
+  "publisher": "muhnschein",
+  "platforms": [
+    "Sailfish OS"
+  ],
+  "core": "chatmail",
+  "integration": "deltachat-rpc-server (JSON-RPC)",
+  "requirements": "Jolla Phone 2026 · Sailfish OS",
+  "stack": "Rust · Silica · QML · JSON-RPC",
+  "packages": "RPM",
+  "license": "GPL-3.0",
+  "source": "https://github.com/muhnschein/piirit",
+  "download": "https://github.com/muhnschein/piirit/releases",
+  "features": [
+    "pin",
+    "voice",
+    "map",
+    "chatmailOnly"
+  ],
+  "logo": "/clients/logos/piirit.png",
+  "screenshotSource": "https://chatmail.at/clients",
+  "accent": "#309bff",
+  "screenshots": [
+    "/clients/piirit.png",
+    "/clients/gallery/piirit-chat-list.png",
+    "/clients/gallery/piirit-chat.png",
+    "/clients/gallery/piirit-group.png",
+    "/clients/gallery/piirit-contact.png",
+    "/clients/gallery/piirit-call-outgoing.png"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "elysme",
+  "name": "Elysme",
+  "publisher": "TheEntropyShard",
+  "platforms": [
+    "Desktop"
+  ],
+  "core": "chatmail",
+  "integration": "deltachat-rpc-server (JSON-RPC)",
+  "status": "preview",
+  "requirements": "JVM · deltachat-rpc-server",
+  "packages": "Gradle",
+  "stack": "Kotlin · Compose",
+  "license": "GPL-3.0",
+  "source": "https://github.com/TheEntropyShard/Elysme",
+  "features": [
+    "importOnly",
+    "rpc"
+  ],
+  "screenshots": []
+}

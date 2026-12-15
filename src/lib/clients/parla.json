@@ -1,0 +1,35 @@
+{
+  "slug": "parla",
+  "name": "Parla",
+  "publisher": "trufae",
+  "platforms": [
+    "Linux",
+    "macOS",
+    "Windows"
+  ],
+  "core": "chatmail",
+  "integration": "deltachat-rpc-server (JSON-RPC)",
+  "requirements": "Linux · macOS · Windows",
+  "stack": "Vala · GTK 4 · libadwaita · JSON-RPC",
+  "packages": "DEB · Flatpak · AppImage · DMG · ZIP",
+  "license": "GPL-3.0",
+  "source": "https://github.com/trufae/parla",
+  "download": "https://github.com/trufae/parla/releases",
+  "website": "https://trufae.github.io/parla/",
+  "features": [
+    "polls",
+    "gallery",
+    "keyboard",
+    "backup",
+    "experimental"
+  ],
+  "logo": "/clients/logos/parla.png",
+  "screenshotSource": "https://chatmail.at/clients",
+  "accent": "#88add5",
+  "screenshots": [
+    "/clients/parla.png",
+    "/clients/gallery/parla-overview.png",
+    "/clients/gallery/audio-player-mobile.png",
+    "/clients/gallery/welcome-dark.png"
+  ]
+}

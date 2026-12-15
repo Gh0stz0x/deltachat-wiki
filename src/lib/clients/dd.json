@@ -1,0 +1,20 @@
+{
+  "slug": "dd",
+  "name": "dd",
+  "publisher": "meutraa",
+  "platforms": [
+    "Terminal"
+  ],
+  "core": "chatmail",
+  "integration": "libdeltachat",
+  "lastCommit": "2018-09-23",
+  "stack": "C",
+  "packages": "Make",
+  "license": "GPL-3.0",
+  "source": "https://github.com/meutraa/dd",
+  "features": [
+    "text",
+    "ini"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "kdeltachat",
+  "name": "KDeltaChat",
+  "publisher": "link2xt",
+  "platforms": [
+    "Linux"
+  ],
+  "core": "chatmail",
+  "integration": "libdeltachat",
+  "lastCommit": "2024-01-14",
+  "developers": [
+    {
+      "name": "link2xt",
+      "url": "https://github.com/link2xt"
+    }
+  ],
+  "status": "prototype",
+  "stack": "C++ · QML · Qt · Kirigami",
+  "source": "https://git.sr.ht/~link2xt/kdeltachat",
+  "more": "https://support.delta.chat/t/list-of-all-known-client-projects/3059",
+  "features": [
+    "kde"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "deltagram",
+  "name": "Deltagram",
+  "publisher": "omidz4t",
+  "platforms": [
+    "Linux"
+  ],
+  "core": "chatmail",
+  "integration": "JSON-RPC (stdio)",
+  "logo": "/clients/logos/deltagram.png",
+  "requirements": "Linux x86_64",
+  "packages": "DEB · RPM · Arch Linux · tar.gz",
+  "stack": "C++ · Qt",
+  "license": "GPL-3.0-or-later",
+  "status": "preview",
+  "source": "https://github.com/omidz4t/deltagram",
+  "download": "https://github.com/omidz4t/deltagram/releases/latest",
+  "more": "https://github.com/omidz4t/deltagram/blob/main/docs/COMPATIBILITY.md",
+  "features": [
+    "deltagram_ui",
+    "deltagram_accounts"
+  ],
+  "screenshots": []
+}

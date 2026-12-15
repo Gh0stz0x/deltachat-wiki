@@ -1,0 +1,28 @@
+{
+  "slug": "ox-coi",
+  "name": "OX COI Messenger",
+  "publisher": "Open-Xchange",
+  "platforms": [
+    "Android",
+    "iOS"
+  ],
+  "core": "ox",
+  "integration": "flutter-deltachat-core",
+  "developers": [
+    {
+      "name": "Open-Xchange",
+      "url": "https://github.com/open-xchange"
+    }
+  ],
+  "logo": "/clients/logos/ox-coi.png",
+  "stack": "Dart · Flutter",
+  "license": "MPL-2.0",
+  "source": "https://github.com/coi-dev/ox-coi",
+  "more": "https://support.delta.chat/t/list-of-all-known-client-projects/3059",
+  "status": "archived",
+  "features": [
+    "coi",
+    "oldCore"
+  ],
+  "screenshots": []
+}

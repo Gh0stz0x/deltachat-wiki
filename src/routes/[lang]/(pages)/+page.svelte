@@ -2,7 +2,7 @@
 	import Stories from "$lib/components/Stories.svelte";
 	import { getI18n } from "$lib/i18n.svelte";
 	import {
-		Sparkles,
+		CirclePlay,
 		Shield,
 		Share2,
 		Globe,
@@ -10,7 +10,6 @@
 		ArrowRight,
 	} from "@lucide/svelte";
 	import SEO from "$lib/components/SEO.svelte";
-	import HeroAnimation from "$lib/components/HeroAnimation.svelte";
 
 	let { data } = $props();
 	const i18n = getI18n();
@@ -35,17 +34,10 @@
 	<Stories onFinish={closeStories} />
 {/if}
 
-<div class="hero-bg">
-	<HeroAnimation />
-</div>
-
 <div class="landing-page">
 	<header class="hero">
 		<div class="hero-content">
-			<div class="hero-badge">
-				<Sparkles size={14} class="sparkle-icon" />
-				{i18n.t("hero_badge")}
-			</div>
+			<div class="hero-badge">{i18n.t("hero_badge")}</div>
 			<h1>{@html i18n.t("hero_title")}</h1>
 			<p class="subtitle">{i18n.t("hero_subtitle")}</p>
 
@@ -55,10 +47,10 @@
 					class="primary-btn"
 				>
 					{i18n.t("hero_button")}
-					<ArrowRight size={20} />
+					<ArrowRight size={18} />
 				</a>
 				<button class="minimal-btn" onclick={openStories}>
-					<span class="pulse"></span>
+					<CirclePlay size={19} />
 					{i18n.t("hero_button_stories") || "Quick Overview"}
 				</button>
 			</div>
@@ -124,20 +116,9 @@
 </div>
 
 <style>
-	.hero-bg {
-		position: fixed;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100vh;
-		z-index: 0;
-		pointer-events: none;
-		overflow: hidden;
-	}
-
 	.landing-page {
 		max-width: 1400px;
-		margin: 0 auto;
+		margin: calc(-1 * var(--nav-height)) auto 0;
 		padding: 0 2rem 8rem;
 		overflow-x: hidden;
 		position: relative;
@@ -145,159 +126,99 @@
 	}
 
 	.hero {
-		min-height: 85vh;
-		display: flex;
-		flex-direction: column;
+		min-height: 100vh;
+		display: grid;
 		align-items: center;
-		justify-content: center;
+		padding: calc(var(--nav-height) + 1rem) 0;
 		text-align: center;
-		position: relative;
-		margin-bottom: 0;
-	}
-
-	.below-hero {
-		background: var(--bg);
-		position: relative;
-		z-index: 2;
-		padding-top: 4rem;
-		margin-left: calc(-50vw + 50%);
-		margin-right: calc(-50vw + 50%);
-		padding-left: calc(50vw - 50%);
-		padding-right: calc(50vw - 50%);
-	}
-
-	.hero-content {
-		max-width: 900px;
-		z-index: 1;
-		padding: 2rem;
-		animation: fadeIn 1s ease-out;
-	}
-
-	@keyframes fadeIn {
-		from {
-			opacity: 0;
-			transform: translateY(20px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
 	}
 
 	.hero-badge {
-		background: rgba(59, 130, 246, 0.08);
-		color: #3b82f6;
-		padding: 0.6rem 1.2rem;
-		border-radius: 99px;
-		font-size: 0.825rem;
-		font-weight: 700;
-		margin-bottom: 2rem;
-		border: 1px solid rgba(59, 130, 246, 0.15);
-		display: inline-flex;
+		display: flex;
 		align-items: center;
-		gap: 0.6rem;
-		backdrop-filter: blur(10px);
-		letter-spacing: 0.02em;
-		text-transform: uppercase;
+		justify-content: center;
+		gap: 0.75rem;
+		color: var(--text-muted);
+		font-size: 0.875rem;
+		margin-bottom: 1.25rem;
 	}
 
-	:global([data-theme="dark"]) .hero-badge {
-		background: rgba(59, 130, 246, 0.15);
-		color: #60a5fa;
+	.hero-badge::before, .hero-badge::after {
+		content: "";
+		width: 2rem;
+		height: 1px;
+		background: currentColor;
+		opacity: 0.4;
 	}
 
 	h1 {
-		font-size: clamp(3.5rem, 10vw, 6rem);
-		font-weight: 900;
-		margin-bottom: 2rem;
-		letter-spacing: -0.04em;
-		line-height: 0.95;
+		font-size: clamp(2rem, 8.5vw, 4.75rem);
+		font-weight: 700;
+		letter-spacing: -0.045em;
+		line-height: 1.08;
 		color: var(--text);
 	}
 
-	:global(.accent) {
-		background: linear-gradient(135deg, #2563eb 0%, #0d9488 100%);
-		-webkit-background-clip: text;
-		background-clip: text;
-		-webkit-text-fill-color: transparent;
+	h1:lang(ru) {
+		font-size: clamp(1.45rem, 6.7vw, 4.25rem);
+	}
+
+	h1:dir(rtl) {
+		letter-spacing: normal;
+		line-height: 1.4;
+	}
+
+	h1 :global(.accent) {
+		color: var(--primary);
 	}
 
 	.subtitle {
-		font-size: clamp(1.25rem, 3vw, 1.75rem);
+		font-size: clamp(1rem, 2vw, 1.2rem);
 		color: var(--text-muted);
-		max-width: 700px;
-		margin: 0 auto 3.5rem;
-		line-height: 1.5;
+		max-width: 34rem;
+		margin: 1.5rem auto 2rem;
+		line-height: 1.6;
+		text-wrap: balance;
 	}
 
 	.hero-actions {
 		display: flex;
-		gap: 1.5rem;
+		gap: 0.75rem;
 		justify-content: center;
 		flex-wrap: wrap;
 	}
 
+	.primary-btn, .minimal-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.55rem;
+		padding: 0.8rem 1.3rem;
+		border-radius: 0.8rem;
+		font-weight: 700;
+		cursor: pointer;
+		text-decoration: none;
+	}
+
 	.primary-btn {
 		background: var(--primary);
-		color: white;
-		padding: 1.25rem 2.5rem;
-		border-radius: 16px;
-		font-size: 1.25rem;
-		font-weight: 700;
-		text-decoration: none;
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-		box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+		color: var(--primary-fg);
+	}
+
+	.primary-btn:dir(rtl) :global(svg) {
+		transform: scaleX(-1);
 	}
 
 	.primary-btn:hover {
-		transform: translateY(-5px);
-		box-shadow: 0 20px 35px -10px rgba(59, 130, 246, 0.5);
+		background: color-mix(in srgb, var(--primary), var(--text) 12%);
 	}
 
 	.minimal-btn {
-		background: rgba(255, 255, 255, 0.05);
-		border: 1px solid var(--border);
 		color: var(--text);
-		padding: 1.25rem 2.5rem;
-		border-radius: 16px;
-		font-size: 1.25rem;
-		font-weight: 700;
-		cursor: pointer;
-		display: flex;
-		align-items: center;
-		gap: 1rem;
-		transition: all 0.3s ease;
 	}
 
 	.minimal-btn:hover {
-		background: rgba(255, 255, 255, 0.1);
-		border-color: var(--primary);
-	}
-
-	.pulse {
-		width: 12px;
-		height: 12px;
-		background: var(--primary);
-		border-radius: 50%;
-		animation: pulse 2s infinite;
-	}
-
-	@keyframes pulse {
-		0% {
-			transform: scale(0.95);
-			box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
-		}
-		70% {
-			transform: scale(1);
-			box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
-		}
-		100% {
-			transform: scale(0.95);
-			box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
-		}
+		background: var(--primary-glow);
 	}
 
 	/* Features Section */
@@ -437,18 +358,15 @@
 		color: var(--primary);
 	}
 
-	@media (max-width: 768px) {
+	@media (max-width: 480px) {
 		.hero-actions {
 			flex-direction: column;
-			align-items: stretch;
+			max-width: 17rem;
+			margin: auto;
 		}
 
 		.landing-page {
 			padding: 0 1.5rem 4rem;
-		}
-
-		h1 {
-			font-size: 3rem;
 		}
 	}
 </style>

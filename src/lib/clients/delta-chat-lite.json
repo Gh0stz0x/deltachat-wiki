@@ -1,0 +1,24 @@
+{
+  "slug": "delta-chat-lite",
+  "name": "DeltaChat Lite",
+  "publisher": "adb",
+  "platforms": [
+    "Android"
+  ],
+  "core": "deltalab",
+  "integration": "JNI",
+  "developers": [
+    {
+      "name": "adb",
+      "url": "https://github.com/adbenitez"
+    }
+  ],
+  "stack": "Java · Android SDK",
+  "source": "https://github.com/ArcaneChat/android/tree/lite",
+  "more": "https://support.delta.chat/t/list-of-all-known-client-projects/3059",
+  "status": "historical",
+  "features": [
+    "lite"
+  ],
+  "screenshots": []
+}

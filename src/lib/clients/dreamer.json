@@ -1,0 +1,22 @@
+{
+  "slug": "dreamer",
+  "name": "Dreamer",
+  "publisher": "dignifiedquire",
+  "platforms": [
+    "Desktop"
+  ],
+  "core": "chatmail",
+  "integration": "Rust",
+  "lastCommit": "2024-05-11",
+  "packages": "Cargo",
+  "stack": "Rust · egui",
+  "status": "prototype",
+  "source": "https://github.com/dignifiedquire/dreamer",
+  "features": [
+    "egui",
+    "build"
+  ],
+  "screenshots": [
+    "/clients/dreamer.png"
+  ]
+}

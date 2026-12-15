@@ -1,0 +1,25 @@
+{
+  "slug": "digues",
+  "name": "Digues",
+  "publisher": "mguellsegarra",
+  "platforms": [
+    "iOS",
+    "macOS"
+  ],
+  "core": "chatmail",
+  "integration": "chatmail-swift",
+  "logo": "/clients/logos/digues.png",
+  "requirements": "iOS 26+ · macOS 26+",
+  "packages": "TestFlight · Xcode",
+  "stack": "Swift · SwiftUI · UIKit · AppKit",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/mguellsegarra/digues",
+  "download": "https://testflight.apple.com/join/54qKKrTZ",
+  "features": [
+    "search",
+    "edits",
+    "receipts"
+  ],
+  "accent": "#ed6894",
+  "screenshots": []
+}

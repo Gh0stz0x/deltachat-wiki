@@ -1,0 +1,32 @@
+{
+  "slug": "delta-chat-ios",
+  "name": "Delta Chat iOS",
+  "publisher": "Delta Chat",
+  "platforms": [
+    "iOS",
+    "iPadOS"
+  ],
+  "core": "chatmail",
+  "integration": "C API",
+  "license": "MPL-2.0",
+  "website": "https://delta.chat/",
+  "more": "https://delta.chat/en/help",
+  "features": [
+    "profiles",
+    "devices",
+    "calls",
+    "webxdc",
+    "groups"
+  ],
+  "requirements": "iOS 15.6+ · iPhone 6s / iPad 5 / Air 2 / Mini 4",
+  "stack": "Swift · UIKit",
+  "packages": "App Store",
+  "source": "https://github.com/deltachat/deltachat-ios",
+  "appStore": "https://apps.apple.com/app/delta-chat/id1459523234",
+  "logo": "/clients/logos/dcios.png",
+  "screenshotSource": "https://chatmail.at/clients",
+  "accent": "#70b5d1",
+  "screenshots": [
+    "/clients/dcios.png"
+  ]
+}

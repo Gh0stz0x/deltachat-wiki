@@ -1,0 +1,32 @@
+{
+  "slug": "deltatouch",
+  "name": "DeltaTouch",
+  "publisher": "Lothar Ketterer",
+  "platforms": [
+    "Ubuntu Touch",
+    "Linux"
+  ],
+  "core": "chatmail",
+  "integration": "C API",
+  "requirements": "OpenStore: Ubuntu Touch 20.04 / 24.04 · arm64, armhf, amd64",
+  "stack": "C++ · Qt · QML",
+  "packages": "OpenStore · Flatpak · Snap · Nix",
+  "license": "GPL-3.0",
+  "source": "https://codeberg.org/lk108/deltatouch",
+  "download": "https://open-store.io/app/deltatouch.lotharketterer",
+  "more": "https://flathub.org/apps/page.codeberg.lk108.deltatouch",
+  "features": [
+    "calls",
+    "relays",
+    "push",
+    "webxdc"
+  ],
+  "logo": "/clients/logos/deltatouch.svg",
+  "screenshotSource": "https://chatmail.at/clients",
+  "accent": "#45cabb",
+  "screenshots": [
+    "/clients/deltatouch.png",
+    "/clients/gallery/deltatouch-chatlist.png",
+    "/clients/gallery/deltatouch-chatview.png"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "velta",
+  "name": "Velta",
+  "publisher": "pbuzdin",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux",
+    "Android",
+    "Web"
+  ],
+  "website": "https://velta.cc",
+  "core": "chatmail",
+  "integration": "Desktop: JSON-RPC · Android: Rust · Web: WebAssembly",
+  "patches": "https://github.com/pbuzdin/velta/tree/HEAD/core",
+  "logo": "/clients/logos/velta.png",
+  "packages": "APK · PWA · Tauri",
+  "stack": "Tauri · WebAssembly · Rust",
+  "license": "GPL-3.0",
+  "source": "https://github.com/pbuzdin/velta",
+  "download": "https://github.com/pbuzdin/velta/releases",
+  "features": [
+    "velta",
+    "macTest"
+  ],
+  "accent": "#967aff",
+  "screenshots": [
+    "/clients/velta.png",
+    "/clients/gallery/velta-desktop-chat-list.png",
+    "/clients/gallery/velta-mobile-chat-list.png",
+    "/clients/gallery/velta-mobile-chat.png"
+  ]
+}

@@ -3,7 +3,7 @@
     import mediumZoom from "medium-zoom";
 
     onMount(() => {
-        const zoom = mediumZoom(".prose img", {
+        const zoom = mediumZoom(".prose img:not(.not-prose *)", {
             margin: 24,
             background: "rgba(11, 16, 27, 0.9)",
         });
@@ -22,7 +22,7 @@
     }
 
     /* Center images globally in the doc */
-    :global(.prose img) {
+    :global(.prose img:not(.not-prose *)) {
         display: block;
         margin: 2rem auto;
         max-width: 100%;

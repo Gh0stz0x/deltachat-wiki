@@ -1,0 +1,26 @@
+{
+  "slug": "parla-haiku",
+  "name": "Parla for Haiku",
+  "publisher": "trufae",
+  "platforms": [
+    "Haiku"
+  ],
+  "website": "https://trufae.github.io/parla/",
+  "core": "chatmail",
+  "integration": "deltachat-rpc-server (JSON-RPC)",
+  "screenshotSource": "https://github.com/trufae/parla",
+  "status": "preview",
+  "packages": "HPKG",
+  "stack": "C++ · Haiku Interface Kit · JSON-RPC",
+  "license": "GPL-3.0",
+  "source": "https://github.com/trufae/parla-haiku",
+  "download": "https://github.com/trufae/parla-haiku/releases",
+  "features": [
+    "keyboard",
+    "devices",
+    "drafts"
+  ],
+  "screenshots": [
+    "/clients/parla-haiku.png"
+  ]
+}

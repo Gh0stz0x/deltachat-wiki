@@ -1,0 +1,51 @@
+{
+  "slug": "arcanechat",
+  "name": "ArcaneChat",
+  "publisher": "ArcaneChat",
+  "platforms": [
+    "Android"
+  ],
+  "core": "arcane",
+  "integration": "JNI",
+  "requirements": "Android 5.0+",
+  "stack": "Java · Android SDK",
+  "packages": "Google Play · F-Droid · APK",
+  "license": "GPL-3.0",
+  "source": "https://github.com/ArcaneChat/android",
+  "website": "https://arcanechat.me",
+  "stores": [
+    {
+      "name": "Google Play",
+      "badge": "gplay",
+      "url": "https://play.google.com/store/apps/details?id=com.github.arcanechat"
+    },
+    {
+      "name": "F-Droid",
+      "badge": "fdroid",
+      "url": "https://f-droid.org/packages/chat.delta.lite"
+    },
+    {
+      "name": "APK",
+      "badge": "github",
+      "url": "https://github.com/ArcaneChat/android/releases/latest/download/ArcaneChat-gplay.apk"
+    }
+  ],
+  "features": [
+    "multiapps",
+    "markdown",
+    "stickers",
+    "themes",
+    "disconnect"
+  ],
+  "logo": "/clients/logos/arcane.png",
+  "screenshotSource": "https://chatmail.at/clients",
+  "accent": "#ae58ff",
+  "screenshots": [
+    "/clients/arcane.png",
+    "/clients/gallery/arcane-1.png",
+    "/clients/gallery/arcane-2.png",
+    "/clients/gallery/arcane-3.png",
+    "/clients/gallery/arcane-4.png",
+    "/clients/gallery/arcane-5.png"
+  ]
+}

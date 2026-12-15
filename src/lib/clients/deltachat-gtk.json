@@ -1,0 +1,19 @@
+{
+  "slug": "deltachat-gtk",
+  "name": "deltachat-gtk",
+  "publisher": "Deluxo",
+  "platforms": [
+    "Linux"
+  ],
+  "core": "chatmail",
+  "integration": "deltachat-rpc-server (JSON-RPC)",
+  "requirements": "GTK 4.16+ · GStreamer 1.28+",
+  "packages": "Cargo",
+  "stack": "Rust · GTK 4 · libadwaita · Relm4",
+  "source": "https://github.com/Deluxo/deltachat-gtk",
+  "features": [
+    "gnome",
+    "rpc"
+  ],
+  "screenshots": []
+}

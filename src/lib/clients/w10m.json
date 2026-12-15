@@ -1,0 +1,22 @@
+{
+  "slug": "w10m",
+  "name": "DeltaChat W10M",
+  "publisher": "Symnok",
+  "platforms": [
+    "Windows Mobile"
+  ],
+  "core": "w10m",
+  "integration": "C#",
+  "logo": "/clients/logos/w10m.png",
+  "requirements": "Windows 10 Mobile (14393+)",
+  "stack": "C# · UWP",
+  "license": "GPL-2.0",
+  "source": "https://github.com/Symnok/DeltaChatW10M",
+  "features": [
+    "invite",
+    "groups",
+    "edits",
+    "media"
+  ],
+  "screenshots": []
+}

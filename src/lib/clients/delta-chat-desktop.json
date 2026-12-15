@@ -1,0 +1,36 @@
+{
+  "slug": "delta-chat-desktop",
+  "name": "Delta Chat Desktop",
+  "publisher": "Delta Chat",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+  ],
+  "core": "chatmail",
+  "integration": "deltachat-rpc-server (JSON-RPC)",
+  "license": "GPL-3.0",
+  "website": "https://delta.chat/",
+  "more": "https://delta.chat/en/help",
+  "download": "https://delta.chat/download",
+  "features": [
+    "profiles",
+    "devices",
+    "calls",
+    "webxdc",
+    "groups",
+    "standalone"
+  ],
+  "appStore": "https://apps.apple.com/app/delta-chat-desktop/id1462750497",
+  "requirements": "Windows 10+ · macOS 13+ · Linux (x86_64, arm64)",
+  "stack": "TypeScript · React · Electron",
+  "packages": "Windows · Mac App Store · DMG · Flatpak · DEB · RPM · AppImage",
+  "source": "https://github.com/deltachat/deltachat-desktop",
+  "logo": "/clients/logos/dcdesktop.png",
+  "screenshotSource": "https://chatmail.at/clients",
+  "accent": "#70b5d1",
+  "screenshots": [
+    "/clients/dcdesktop.png",
+    "/clients/gallery/desktop.png"
+  ]
+}

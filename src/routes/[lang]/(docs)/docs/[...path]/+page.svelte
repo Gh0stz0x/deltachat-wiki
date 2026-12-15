@@ -13,8 +13,8 @@
 	let { data } = $props();
 	const i18n = getI18n();
 
-	let docContent = $state<any>(null);
-	let meta = $state<any>({});
+	const Doc = $derived(data.content);
+	const meta = $derived(data.meta ?? {});
 	let rawMarkdown = $state<string | null>(null);
 	let isMarkdownMode = $derived(
 		browser ? page.url.searchParams.has("markdown") : false,
@@ -25,21 +25,15 @@
 			data.slug?.startsWith("building/"),
 	);
 
-	// Update content when data changes (from server side or navigation)
+	// Ignore a pending Markdown request after navigating to another article.
 	$effect(() => {
-		if (data.content) {
-			docContent = data.content;
-			meta = data.meta || {};
-		}
-	});
-
-	// Fetch raw markdown if in markdown mode
-	$effect(() => {
-		if (isMarkdownMode && data.slug) {
-			getRawDoc(data.slug, i18n.lang).then((raw) => {
-				rawMarkdown = raw;
-			});
-		}
+		rawMarkdown = null;
+		if (!isMarkdownMode || !data.slug) return;
+		let active = true;
+		getRawDoc(data.slug, i18n.lang).then((raw) => {
+			if (active) rawMarkdown = raw;
+		});
+		return () => { active = false; };
 	});
 
 	// Click to copy logic for both code blocks and inline code
@@ -119,13 +113,12 @@
 				<p>Loading raw markdown...</p>
 			</div>
 		{/if}
-	{:else if docContent}
-		{@const Doc = docContent}
-		<Doc />
+	{:else if browser}
+		{#key data.lang + "/" + data.slug}
+			<Doc />
+		{/key}
 	{:else}
-		<div class="loading-doc">
-			<p>Loading document...</p>
-		</div>
+		<div class="loading-doc"><p>Loading document...</p></div>
 	{/if}
 
 	{#if !isMarkdownMode && !zen.active && data.slug}

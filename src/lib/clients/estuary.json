@@ -1,0 +1,28 @@
+{
+  "slug": "estuary",
+  "name": "Estuary",
+  "publisher": "lambadalambda",
+  "platforms": [
+    "macOS"
+  ],
+  "website": "https://lambadalambda.github.io/estuary/",
+  "core": "chatmail",
+  "integration": "Rust · UniFFI",
+  "logo": "/clients/logos/estuary.png",
+  "requirements": "macOS 15+",
+  "packages": "DMG (nightly)",
+  "stack": "SwiftUI · Rust",
+  "license": "Unlicense · MPL-2.0 (core)",
+  "source": "https://github.com/lambadalambda/estuary",
+  "download": "https://github.com/lambadalambda/estuary/releases/tag/nightly",
+  "features": [
+    "nativeMac",
+    "voice",
+    "media"
+  ],
+  "accent": "#5a9df6",
+  "screenshots": [
+    "/clients/estuary.png",
+    "/clients/gallery/estuary-light.png"
+  ]
+}

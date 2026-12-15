@@ -1,0 +1,23 @@
+{
+  "slug": "slothfulchat-web",
+  "name": "SlothfulChat Web",
+  "publisher": "experintellia",
+  "platforms": [
+    "Web"
+  ],
+  "website": "https://web.slothful.chat",
+  "core": "chatmail",
+  "integration": "WebAssembly",
+  "patches": "https://github.com/experintellia/slothfulchat-web/tree/HEAD/patches/core",
+  "logo": "/clients/logos/slothfulchat-web.png",
+  "packages": "PWA",
+  "stack": "Rust · WebAssembly · React",
+  "license": "GPL-3.0",
+  "source": "https://github.com/experintellia/slothfulchat-web",
+  "status": "prototype",
+  "features": [
+    "browser",
+    "desktopWeb"
+  ],
+  "screenshots": []
+}

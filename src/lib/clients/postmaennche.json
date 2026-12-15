@@ -1,0 +1,23 @@
+{
+  "slug": "postmaennche",
+  "name": "Postmännche",
+  "publisher": "astehlik",
+  "platforms": [
+    "Web"
+  ],
+  "core": "postmaennche",
+  "integration": "Rust · WebAssembly",
+  "logo": "/clients/logos/postmaennche.png",
+  "requirements": "WebAssembly · WebSocket",
+  "stack": "Rust · WebAssembly",
+  "license": "MPL-2.0",
+  "source": "https://github.com/astehlik/postmaennche",
+  "website": "https://www.postmaennche.de",
+  "features": [
+    "browser",
+    "groups",
+    "voicePolls",
+    "devices"
+  ],
+  "screenshots": []
+}

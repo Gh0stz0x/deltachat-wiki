@@ -1,0 +1,30 @@
+{
+  "slug": "dc40",
+  "name": "dc40",
+  "publisher": "dignifiedquire · Septias",
+  "platforms": [
+    "Desktop"
+  ],
+  "core": "chatmail",
+  "integration": "Rust",
+  "developers": [
+    {
+      "name": "dignifiedquire",
+      "url": "https://github.com/dignifiedquire"
+    },
+    {
+      "name": "Septias",
+      "url": "https://github.com/Septias"
+    }
+  ],
+  "logo": "/clients/logos/dc40.png",
+  "stack": "Rust · Tauri · Yew · WebAssembly",
+  "source": "https://github.com/deltachat/dc40",
+  "more": "https://support.delta.chat/t/list-of-all-known-client-projects/3059",
+  "status": "archived",
+  "features": [
+    "flat",
+    "oldCore"
+  ],
+  "screenshots": []
+}

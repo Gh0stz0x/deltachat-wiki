@@ -1,0 +1,53 @@
+{
+  "slug": "delta-chat-android",
+  "name": "Delta Chat Android",
+  "publisher": "Delta Chat",
+  "platforms": [
+    "Android"
+  ],
+  "core": "chatmail",
+  "integration": "JNI",
+  "license": "GPL-3.0",
+  "website": "https://delta.chat/",
+  "more": "https://delta.chat/en/help",
+  "download": "https://delta.chat/download",
+  "features": [
+    "profiles",
+    "devices",
+    "calls",
+    "webxdc",
+    "groups"
+  ],
+  "requirements": "Android 5.0+",
+  "stack": "Java · Android SDK",
+  "packages": "Google Play · F-Droid · APK",
+  "stores": [
+    {
+      "name": "Google Play",
+      "badge": "gplay",
+      "url": "https://play.google.com/store/apps/details?id=chat.delta"
+    },
+    {
+      "name": "F-Droid",
+      "badge": "fdroid",
+      "url": "https://f-droid.org/packages/com.b44t.messenger/"
+    },
+    {
+      "name": "APK",
+      "badge": "github",
+      "url": "https://download.delta.chat/android/deltachat-gplay-release-2.69.0.apk"
+    }
+  ],
+  "source": "https://github.com/deltachat/deltachat-android",
+  "logo": "/clients/logos/dcandroid.png",
+  "screenshotSource": "https://chatmail.at/clients",
+  "accent": "#70b5d1",
+  "screenshots": [
+    "/clients/dcandroid.png",
+    "/clients/gallery/dcandroid-1.png",
+    "/clients/gallery/dcandroid-2.png",
+    "/clients/gallery/dcandroid-3.png",
+    "/clients/gallery/dcandroid-4.png",
+    "/clients/gallery/dcandroid-5.png"
+  ]
+}

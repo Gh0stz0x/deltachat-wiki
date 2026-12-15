@@ -1,0 +1,29 @@
+{
+  "slug": "arcane-tui",
+  "name": "Arcane TUI",
+  "publisher": "ArcaneChat",
+  "platforms": [
+    "Terminal"
+  ],
+  "core": "chatmail",
+  "integration": "deltachat-rpc-server (JSON-RPC)",
+  "requirements": "Python 3.10+ · deltachat-rpc-server",
+  "stack": "Python · urwid · ncurses",
+  "packages": "PyPI · pip · pipx",
+  "license": "GPL-3.0",
+  "source": "https://github.com/ArcaneChat/arcanechat-tui",
+  "download": "https://pypi.org/project/arcanechat-tui/",
+  "features": [
+    "account",
+    "text",
+    "receipts",
+    "quotes",
+    "tuiLimit"
+  ],
+  "logo": "/clients/logos/arcane.png",
+  "accent": "#ae58ff",
+  "terminalBadge": true,
+  "screenshots": [
+    "/clients/arcanetui.png"
+  ]
+}

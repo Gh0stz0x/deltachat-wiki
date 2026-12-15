@@ -1,6 +1,6 @@
 <script lang="ts">
     import { page } from "$app/state";
-    import { beforeNavigate, goto } from "$app/navigation";
+    import { beforeNavigate, goto, onNavigate } from "$app/navigation";
     import { getI18n } from "$lib/i18n.svelte";
     import {
         Languages,
@@ -29,6 +29,25 @@
     let showLangModal = $state(false);
     let showSearch = $state(false);
     let isMobileSidebarOpen = $state(false);
+
+    // Only the selected logo travels between the directory and its profile.
+    onNavigate(({ from, to, complete }) => {
+        if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const slug = from?.params?.path === "directory/overview" ? to?.params?.client
+            : to?.params?.path === "directory/overview" ? from?.params?.client : null;
+        if (!slug) return;
+
+        return new Promise<void>((resolve) => {
+            const property = `--transition-${slug}`;
+            const root = document.documentElement;
+            root.style.setProperty(property, "client-logo");
+            const transition = document.startViewTransition(async () => {
+                resolve();
+                await complete;
+            });
+            transition.finished.finally(() => root.style.removeProperty(property));
+        });
+    });
 
     // Preserve zen mode across internal page navigations
     beforeNavigate((navigation) => {
@@ -59,7 +78,8 @@
             document.removeEventListener("keydown", handleGlobalKeydown);
     });
 
-    let currentSlug = $derived(page.params.path);
+    let currentSlug = $derived(page.params.client ? "directory/clients/" + page.params.client : page.params.path);
+    const directory = $derived(currentSlug?.startsWith("directory/"));
 
     let headings = $state<{ id: string; html: string; level: number }[]>([]);
     let activeHeadingId = $state("");
@@ -170,6 +190,7 @@
                 <div class="header-left">
                     <button
                         class="mobile-menu-btn"
+                        class:directory
                         onclick={() =>
                             (isMobileSidebarOpen = !isMobileSidebarOpen)}
                     >
@@ -267,9 +288,9 @@
         </nav>
     {/if}
 
-    <div class="docs-container">
+    <div class="docs-container" class:directory>
         <!-- Sidebar -->
-        {#if !zen.active}
+        {#if !zen.active && !directory}
             <aside class="docs-sidebar" class:open={isMobileSidebarOpen}>
                 <DocsSidebar
                     currentSlug={currentSlug || ""}
@@ -281,7 +302,7 @@
         <!-- Main Content Area -->
         <main class="docs-main">
             <div class="content-wrapper">
-                {#if !zen.active}
+                {#if !zen.active && !directory}
                     <div class="content-top-actions">
                         <Breadcrumbs />
                         <div class="page-actions">
@@ -293,7 +314,7 @@
             </div>
 
             <!-- Table of Contents (Right Side) -->
-            {#if !zen.active}
+            {#if !zen.active && !directory}
                 <aside class="docs-toc">
                     {#if headings && headings.length > 0}
                         <div class="toc-container">
@@ -338,6 +359,10 @@
 
 <style>
     .docs-professional-layout {
+        --header-height: 64px;
+        --subnav-height: 48px;
+        --main-gap: 1rem;
+        --directory-offset: calc(var(--header-height) + var(--subnav-height) + var(--main-gap));
         display: flex;
         flex-direction: column;
         min-height: 100vh;
@@ -347,7 +372,7 @@
 
     /* Header */
     .docs-header {
-        height: 64px;
+        height: var(--header-height);
         background: var(--bg-surface);
         backdrop-filter: blur(12px) saturate(180%);
         -webkit-backdrop-filter: blur(12px) saturate(180%);
@@ -496,7 +521,7 @@
         backdrop-filter: blur(12px) saturate(180%);
         -webkit-backdrop-filter: blur(12px) saturate(180%);
         border-bottom: 1px solid var(--border);
-        height: 48px;
+        height: var(--subnav-height);
         display: flex;
         align-items: center;
         position: sticky;
@@ -518,7 +543,7 @@
         text-decoration: none;
         font-size: 0.875rem;
         font-weight: 500;
-        height: 48px;
+        height: var(--subnav-height);
         display: flex;
         align-items: center;
         position: relative;
@@ -540,6 +565,37 @@
         right: 0;
         height: 2px;
         background: var(--primary);
+    }
+
+    .directory :global(.client-directory) {
+        display: flow-root;
+        min-height: calc(100vh - var(--directory-offset));
+        min-height: calc(100dvh - var(--directory-offset));
+    }
+
+    .directory .content-wrapper {
+        max-width: 100%;
+        padding-inline: 1rem;
+    }
+
+    :global(::view-transition-group(client-logo)) {
+        animation-duration: 360ms;
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .directory .content-wrapper :global(.doc-content-article) {
+        animation: none;
+    }
+
+    .directory .content-wrapper :global(.prose h1) {
+        font-size: 1.75rem;
+        margin: 0.5rem 0 1.25rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu-btn.directory {
+        display: none;
     }
 
     /* Layout Container */
@@ -579,7 +635,7 @@
     .docs-main {
         flex: 1;
         display: flex;
-        padding: 1rem 0;
+        padding: var(--main-gap) 0;
         min-width: 0;
     }
 
@@ -777,6 +833,7 @@
 
     .zen-mode .content-wrapper {
         max-width: 100%;
+        --directory-offset: calc(var(--main-gap) + 4rem);
         padding: 4rem 3rem 3rem;
     }
 
@@ -866,6 +923,7 @@
 
     @media (max-width: 600px) {
         .zen-mode .content-wrapper {
+            --directory-offset: calc(var(--main-gap) + 1.5rem);
             padding: 1.5rem 1rem;
         }
 

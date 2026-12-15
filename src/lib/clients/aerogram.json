@@ -1,0 +1,20 @@
+{
+  "slug": "aerogram",
+  "name": "Aerogram",
+  "publisher": "alexindigo",
+  "platforms": [
+    "Desktop"
+  ],
+  "core": "chatmail",
+  "integration": "deltachat-rpc-server (JSON-RPC)",
+  "requirements": "Qt 6.5+ · KDE Frameworks 6",
+  "packages": "CMake",
+  "stack": "Qt · Kirigami",
+  "license": "GPL-3.0",
+  "source": "https://github.com/alexindigo/aerogram",
+  "features": [
+    "emailChat",
+    "kde"
+  ],
+  "screenshots": []
+}
