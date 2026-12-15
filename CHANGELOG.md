@@ -1,3 +1,7 @@
+## [1.9.0](https://github.com/themadorg/deltachat-wiki/compare/v1.8.0...v1.9.0) (2026-12-15)
+
+- feat: improve client directory search indexing and metadata ([0b1cfdd](https://github.com/themadorg/deltachat-wiki/commit/0b1cfdd024485043731759155c4b34ad87afa980))
+
 ## [1.8.0](https://github.com/themadorg/deltachat-wiki/compare/v1.7.1...v1.8.0) (2026-12-15)
 
 - feat: improve client directory filters and profiles ([3a82f73](https://github.com/themadorg/deltachat-wiki/commit/3a82f73d06712de0588a88b8c281da94389192c9))
