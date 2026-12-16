@@ -1,3 +1,7 @@
+## [1.10.1](https://github.com/themadorg/deltachat-wiki/compare/v1.10.0...v1.10.1) (2026-12-16)
+
+- fix: publish updated Deltagram screenshots ([2b33e06](https://github.com/themadorg/deltachat-wiki/commit/2b33e0633eab45f01adfdfb6cff34692800580f2))
+
 ## [1.10.0](https://github.com/themadorg/deltachat-wiki/compare/v1.9.0...v1.10.0) (2026-12-15)
 
 - feat: refine client filters and add AppGallery and Homebrew downloads ([b72ff7e](https://github.com/themadorg/deltachat-wiki/commit/b72ff7e8b99429a9ca96bfbfba06cfe3ef9825be))
