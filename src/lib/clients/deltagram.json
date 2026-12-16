@@ -9,8 +9,8 @@
   "integration": "JSON-RPC (stdio)",
   "logo": "/clients/logos/deltagram.png",
   "requirements": "Linux x86_64",
-  "packages": "DEB · RPM · Arch Linux · tar.gz",
-  "stack": "C++ · Qt",
+  "packages": "DEB \u00b7 RPM \u00b7 Arch Linux \u00b7 tar.gz",
+  "stack": "C++ \u00b7 Qt",
   "license": "GPL-3.0-or-later",
   "status": "preview",
   "source": "https://github.com/omidz4t/deltagram",
@@ -20,5 +20,26 @@
     "deltagram_ui",
     "deltagram_accounts"
   ],
-  "screenshots": []
+  "screenshots": [
+    "/clients/gallery/deltagram/02_classic_group_webxdc.png",
+    "/clients/gallery/deltagram/01_welcome.png",
+    "/clients/gallery/deltagram/03_classic_hermione_media.png",
+    "/clients/gallery/deltagram/04_classic_daily_prophet.png",
+    "/clients/gallery/deltagram/05_dumbledore_profile.png",
+    "/clients/gallery/deltagram/06_drawer_multi_profiles.png",
+    "/clients/gallery/deltagram/07_settings_profile.png",
+    "/clients/gallery/deltagram/08_chat_settings_themes.png",
+    "/clients/gallery/deltagram/09_day_theme_prongs_wheezes.png",
+    "/clients/gallery/deltagram/10_day_theme_prongs_sirius.png",
+    "/clients/gallery/deltagram/11_night_emerald_half_blood_prince.png",
+    "/clients/gallery/deltagram/12_tinted_theme_harry_group.png",
+    "/clients/gallery/deltagram/13_qr_invite_tinted.png",
+    "/clients/gallery/deltagram/14_webxdc_running_tinted.png",
+    "/clients/gallery/deltagram/15_search_results.png",
+    "/clients/gallery/deltagram/16_call_screen_hermione.png",
+    "/clients/gallery/deltagram/17_popout_chat_window.png",
+    "/clients/gallery/deltagram/18_compact_small_window.png",
+    "/clients/gallery/deltagram/19_medium_window_update_banner.png"
+  ],
+  "screenshotSource": "https://github.com/omidz4t/deltagram/blob/16ca3e4ad812092ec452d66573331c9a0e50554f/docs/SCREENSHOTS.md"
 }
