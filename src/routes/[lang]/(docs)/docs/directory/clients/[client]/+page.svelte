@@ -61,7 +61,7 @@
 	let viewer = $state<ClientImageViewer>();
 </script>
 
-<SEO title={client.name} description={client.platforms.join(', ')} ogImage={images[0]} />
+<SEO title={client.name} description={client.about ? i18n.t('client_' + client.about) : client.platforms.join(', ')} ogImage={images[0]} />
 
 <article>
 	<div class="profile-cover" style:--cover-hue={client.accent ?? "var(--primary)"}>
@@ -126,6 +126,7 @@
 	<div class="columns">
 		<div>
 			<ClientStatus {client} />
+			{#if client.about}<p class="about">{i18n.t('client_' + client.about)}</p>{/if}
 			{#if images.length}
 			<figure>
 				<ScreenshotCarousel count={images.length} bind:index={slide} showCounter={false}>
@@ -305,6 +306,7 @@
 	.source-label:not(:lang(fa)) { text-box: trim-both cap alphabetic; }
 	.repository { padding-bottom: 0.9rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
 	.repository, section > a { margin-top: 1rem; }
+	.about { font-size: 1.1rem; line-height: 1.65; color: var(--text-muted); margin-block: .75rem 1.75rem; }
 	ul { list-style: disc; padding-inline-start: 1.25rem; }
 	li { margin-top: 0.65rem; }
 	li::marker { color: var(--primary); }

@@ -12,6 +12,8 @@ export interface Client {
 	patches?: string;
 	source: string;
 	features: string[];
+	// i18n key suffix (client_<about>) for a short intro paragraph
+	about?: string;
 	status?: 'preview' | 'prototype' | 'historical' | 'archived';
 	// Default branch unchanged for at least 12 months at the December 2026 review.
 	lastCommit?: string;

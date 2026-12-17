@@ -17,7 +17,23 @@
   "status": "prototype",
   "features": [
     "browser",
-    "desktopWeb"
+    "desktopWeb",
+    "slothful_calls",
+    "slothful_links",
+    "stickers",
+    "slothful_export",
+    "slothful_emoji",
+    "slothful_translate",
+    "slothful_pwa"
   ],
-  "screenshots": []
+  "screenshots": [
+    "/clients/gallery/slothfulchat/01-group-chat.png",
+    "/clients/gallery/slothfulchat/02-emoji-completion.png",
+    "/clients/gallery/slothfulchat/03-dark.png",
+    "/clients/gallery/slothfulchat/04-mobile-chat.png"
+  ],
+  "accent": "#c9957b",
+  "about": "slothful_about",
+  "more": "https://github.com/experintellia/slothfulchat-web/blob/HEAD/PATCHES.md",
+  "screenshotSource": "https://github.com/experintellia/slothfulchat-web"
 }
