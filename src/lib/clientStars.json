@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "wiki": {
     "sha": "fe10688f934d91f9aa0e73a2a7f7551c731d9424",
     "committed": "2026-12-16T09:28:53Z",
@@ -12,10 +12,10 @@
     "ArcaneChat/android": 411,
     "deltachat/dc40": 8,
     "meutraa/dd": 0,
-    "deltachat/deltachat-android": 1910,
+    "deltachat/deltachat-android": 1913,
     "deltachat/deltachat-desktop": 1664,
-    "deltachat/deltachat-ios": 468,
-    "aylen384/deltacat": 0,
+    "deltachat/deltachat-ios": 469,
+    "aylen384/deltacat": 1,
     "Deluxo/deltachat-gtk": 0,
     "omidz4t/deltagram": 4,
     "mguellsegarra/digues": 2,
@@ -66,25 +66,25 @@
       "stars": 0
     },
     "delta-chat-android": {
-      "pushed": "2026-12-16T12:19:58Z",
-      "committed": "2026-12-15T15:12:14Z",
-      "sha": "7422289daea69a7b8851220d9b14a2efb488085a",
+      "pushed": "2026-12-17T23:09:48Z",
+      "committed": "2026-12-17T23:09:45Z",
+      "sha": "de8e457bd8f89653fe48177310bd809977bac82b",
       "released": "2026-11-10T16:34:20Z",
-      "stars": 1910
+      "stars": 1913
     },
     "delta-chat-desktop": {
-      "pushed": "2026-12-17T08:57:18Z",
-      "committed": "2026-12-16T12:21:36Z",
-      "sha": "343cdf6dba81de3fb01b8d7d5bc3983bc8429672",
+      "pushed": "2026-12-18T09:25:05Z",
+      "committed": "2026-12-17T12:23:10Z",
+      "sha": "6ac149eeb4588675cb17540d86c4fcf4b8409209",
       "released": "2026-11-19T15:43:37Z",
       "stars": 1664
     },
     "delta-chat-ios": {
-      "pushed": "2026-12-16T22:45:11Z",
-      "committed": "2026-12-15T18:23:53Z",
-      "sha": "6a5727b9e0e0e84731671f12cf8cd7b228fe6c12",
+      "pushed": "2026-12-17T22:55:58Z",
+      "committed": "2026-12-17T22:55:55Z",
+      "sha": "ca1d1262e49267b9bd39b98e077bfe2f91e2cff7",
       "released": "2026-10-22T19:53:34Z",
-      "stars": 468
+      "stars": 469
     },
     "delta-chat-lite": {
       "pushed": "2024-07-07T19:37:51Z",
@@ -92,10 +92,10 @@
       "sha": "5ac6fe3ed277018d81431ca009435ab5b7c8085f"
     },
     "deltacat": {
-      "pushed": "2026-12-16T12:01:15Z",
-      "committed": "2026-12-11T13:45:59Z",
-      "sha": "833bfb67d8a4dd2e31f5e9026c7de440f5aa6859",
-      "stars": 0
+      "pushed": "2026-12-17T12:24:38Z",
+      "committed": "2026-12-17T12:24:23Z",
+      "sha": "bc85a9c18e37e4ece635e1cc9079442a7a534869",
+      "stars": 1
     },
     "deltachat-gtk": {
       "pushed": "2026-10-31T07:36:46Z",
@@ -118,9 +118,9 @@
       "stars": 40
     },
     "digues": {
-      "pushed": "2026-12-17T08:30:33Z",
-      "committed": "2026-12-17T08:30:31Z",
-      "sha": "473febaec137713cbf6bb5ce2a678c777841418b",
+      "pushed": "2026-12-18T07:30:49Z",
+      "committed": "2026-12-18T07:30:37Z",
+      "sha": "0f707f8aafb9381e4bdf2ff4332880ca8fe1e302",
       "released": "2026-12-16T12:18:41Z",
       "stars": 2
     },
@@ -168,16 +168,16 @@
       "stars": 0
     },
     "parla": {
-      "pushed": "2026-12-15T06:41:48Z",
-      "committed": "2026-12-15T06:41:44Z",
-      "sha": "281be0745ef51d5f9baa1cee6c8b4a0a44852e3b",
+      "pushed": "2026-12-17T19:03:35Z",
+      "committed": "2026-12-17T18:00:43Z",
+      "sha": "bec295996e5239a9a34f47105ee6265ba1694b57",
       "released": "2026-12-10T19:46:51Z",
       "stars": 70
     },
     "piirit": {
-      "pushed": "2026-12-17T09:10:47Z",
-      "committed": "2026-12-16T22:14:40Z",
-      "sha": "bdc862cbd857406287a13bee8afcaf71a8e4ee4c",
+      "pushed": "2026-12-18T08:51:47Z",
+      "committed": "2026-12-17T15:46:39Z",
+      "sha": "9f79a8ad759271cfe78ef0407fec3891343a8d1c",
       "released": "2026-12-11T09:32:16Z",
       "stars": 5
     },
@@ -196,10 +196,10 @@
       "stars": 8
     },
     "velta": {
-      "pushed": "2026-12-17T04:10:17Z",
-      "committed": "2026-12-17T04:10:17Z",
-      "sha": "4ff06728256e2594c4f47f3a35ae923cf20f4c30",
-      "released": "2026-12-16T12:50:45Z",
+      "pushed": "2026-12-18T03:10:06Z",
+      "committed": "2026-12-18T02:28:59Z",
+      "sha": "ab3c159cb3d9c667107a6c8af39c5360b0549812",
+      "released": "2026-12-18T03:09:44Z",
       "stars": 13
     },
     "w10m": {
