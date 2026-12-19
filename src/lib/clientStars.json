@@ -1,18 +1,18 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "wiki": {
-    "sha": "fe10688f934d91f9aa0e73a2a7f7551c731d9424",
-    "committed": "2026-12-16T09:28:53Z",
+    "sha": "5487cf33ee654d12b9fb7c29700f992f8882834e",
+    "committed": "2026-12-18T20:09:37Z",
     "stars": 16
   },
   "stars": {
     "themadorg/deltachat-wiki": 16,
     "alexindigo/aerogram": 0,
     "ArcaneChat/arcanechat-tui": 111,
-    "ArcaneChat/android": 411,
+    "ArcaneChat/android": 412,
     "deltachat/dc40": 8,
     "meutraa/dd": 0,
-    "deltachat/deltachat-android": 1913,
+    "deltachat/deltachat-android": 1914,
     "deltachat/deltachat-desktop": 1664,
     "deltachat/deltachat-ios": 469,
     "aylen384/deltacat": 1,
@@ -51,7 +51,7 @@
       "committed": "2026-12-15T10:57:42Z",
       "sha": "6eee49197ac4741a2fdf85f70bb0751a96b47576",
       "released": "2026-11-12T02:03:06Z",
-      "stars": 411
+      "stars": 412
     },
     "dc40": {
       "pushed": "2022-09-30T19:15:58Z",
@@ -66,23 +66,23 @@
       "stars": 0
     },
     "delta-chat-android": {
-      "pushed": "2026-12-17T23:09:48Z",
-      "committed": "2026-12-17T23:09:45Z",
-      "sha": "de8e457bd8f89653fe48177310bd809977bac82b",
+      "pushed": "2026-12-18T20:45:56Z",
+      "committed": "2026-12-18T20:45:53Z",
+      "sha": "1eb2c69691518f78e5e4ab4984f547750ab343a7",
       "released": "2026-11-10T16:34:20Z",
-      "stars": 1913
+      "stars": 1914
     },
     "delta-chat-desktop": {
-      "pushed": "2026-12-18T09:25:05Z",
-      "committed": "2026-12-17T12:23:10Z",
-      "sha": "6ac149eeb4588675cb17540d86c4fcf4b8409209",
+      "pushed": "2026-12-19T08:16:44Z",
+      "committed": "2026-12-19T08:15:36Z",
+      "sha": "8be73345232698916f5529a8bfccf91299d9f242",
       "released": "2026-11-19T15:43:37Z",
       "stars": 1664
     },
     "delta-chat-ios": {
-      "pushed": "2026-12-17T22:55:58Z",
-      "committed": "2026-12-17T22:55:55Z",
-      "sha": "ca1d1262e49267b9bd39b98e077bfe2f91e2cff7",
+      "pushed": "2026-12-18T16:09:03Z",
+      "committed": "2026-12-18T16:01:54Z",
+      "sha": "4e273b7f62d566ef84cda378721fafb2e6336ebb",
       "released": "2026-10-22T19:53:34Z",
       "stars": 469
     },
@@ -111,16 +111,16 @@
       "stars": 4
     },
     "deltatouch": {
-      "pushed": "2026-12-13T15:22:28+01:00",
-      "committed": "2026-12-13T15:22:28+01:00",
-      "sha": "0e20cc1f43ee6fe67db38176dcb1ee361afc968f",
+      "pushed": "2026-12-18T13:54:31+01:00",
+      "committed": "2026-12-18T13:54:31+01:00",
+      "sha": "af16f7d8c64ed5a12ba095a66b1d8d9048713bf5",
       "released": "2026-11-13T16:55:33+01:00",
       "stars": 40
     },
     "digues": {
-      "pushed": "2026-12-18T07:30:49Z",
-      "committed": "2026-12-18T07:30:37Z",
-      "sha": "0f707f8aafb9381e4bdf2ff4332880ca8fe1e302",
+      "pushed": "2026-12-19T07:46:46Z",
+      "committed": "2026-12-19T07:46:24Z",
+      "sha": "39508448bb0650f2208a8224229be2bf31ed848e",
       "released": "2026-12-16T12:18:41Z",
       "stars": 2
     },
@@ -168,14 +168,14 @@
       "stars": 0
     },
     "parla": {
-      "pushed": "2026-12-17T19:03:35Z",
-      "committed": "2026-12-17T18:00:43Z",
-      "sha": "bec295996e5239a9a34f47105ee6265ba1694b57",
-      "released": "2026-12-10T19:46:51Z",
+      "pushed": "2026-12-18T23:31:00Z",
+      "committed": "2026-12-18T23:30:51Z",
+      "sha": "ad23c17a33b765184fa2bb428cedc39555c30713",
+      "released": "2026-12-18T23:49:03Z",
       "stars": 70
     },
     "piirit": {
-      "pushed": "2026-12-18T08:51:47Z",
+      "pushed": "2026-12-18T19:50:01Z",
       "committed": "2026-12-17T15:46:39Z",
       "sha": "9f79a8ad759271cfe78ef0407fec3891343a8d1c",
       "released": "2026-12-11T09:32:16Z",
@@ -196,7 +196,7 @@
       "stars": 8
     },
     "velta": {
-      "pushed": "2026-12-18T03:10:06Z",
+      "pushed": "2026-12-19T02:49:19Z",
       "committed": "2026-12-18T02:28:59Z",
       "sha": "ab3c159cb3d9c667107a6c8af39c5360b0549812",
       "released": "2026-12-18T03:09:44Z",
