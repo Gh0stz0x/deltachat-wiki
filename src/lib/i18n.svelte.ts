@@ -6,8 +6,9 @@ import en from './i18n/en.json';
 import fa from './i18n/fa.json';
 import ru from './i18n/ru.json';
 import es from './i18n/es.json';
+import it from './i18n/it.json';
 
-const translationMap: Record<string, any> = { en, fa, ru, es };
+const translationMap: Record<string, any> = { en, fa, ru, es, it };
 
 type SupportedLangCode = (typeof supportedLangCodes)[number];
 
