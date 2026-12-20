@@ -1,3 +1,8 @@
+## [1.11.0](https://github.com/themadorg/deltachat-wiki/compare/v1.10.1...v1.11.0) (2026-12-20)
+
+- feat(i18n): add complete Italian translation for UI and documentation ([4593e98](https://github.com/themadorg/deltachat-wiki/commit/4593e987e4a9e9525a2787245edd538d5bf99352))
+- feat: richer SlothfulChat Web profile with screenshots ([db7634a](https://github.com/themadorg/deltachat-wiki/commit/db7634ad12efef4556900e0ec5f2d18ef5be9edb))
+
 ## [1.10.1](https://github.com/themadorg/deltachat-wiki/compare/v1.10.0...v1.10.1) (2026-12-16)
 
 - fix: publish updated Deltagram screenshots ([2b33e06](https://github.com/themadorg/deltachat-wiki/commit/2b33e0633eab45f01adfdfb6cff34692800580f2))
