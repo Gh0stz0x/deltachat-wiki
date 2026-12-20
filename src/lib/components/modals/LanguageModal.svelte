@@ -40,7 +40,7 @@
         >
             <div class="modal-header">
                 <h2>
-                    {i18n.lang === "fa" ? "انتخاب زبان" : "Select Language"}
+                    {i18n.t("select_language")}
                 </h2>
                 <button
                     class="close-btn"
