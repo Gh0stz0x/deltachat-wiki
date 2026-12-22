@@ -40,6 +40,7 @@
 		"medium-zoom": "^1.1.0",
 		"mermaid": "^11.12.2",
 		"mime-types": "^3.0.2",
+		"shabnam-font": "^5.0.0",
 		"shiki": "^3.22.0",
 		"video.js": "^8.23.6",
 		"yaml": "^2.9.0"

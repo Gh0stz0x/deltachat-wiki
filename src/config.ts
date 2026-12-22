@@ -61,7 +61,8 @@ export const config = {
                     { labelKey: "footer_link_github", href: "https://github.com/deltachat", external: true },
                     { labelKey: "footer_link_youtube", href: "https://www.youtube.com/@deltachat", external: true },
                     { labelKey: "footer_link_donate", href: "https://delta.chat/en/donate", external: true },
-                    { labelKey: "footer_link_download", href: "https://get.delta.chat/", external: true }
+                    { labelKey: "footer_link_download", href: "https://get.delta.chat/", external: true },
+                    { labelKey: "footer_link_guide_creator", href: "/i/create", external: false }
                 ]
             }
         ]

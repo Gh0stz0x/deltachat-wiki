@@ -19,6 +19,13 @@
 	// Initialize i18n context with server-provided lang
 	const i18n = setI18n(initialLang);
 
+	const isTutorial = $derived(
+		page.url.pathname === "/tutorial" ||
+			page.url.pathname.startsWith("/tutorial/") ||
+			page.url.pathname === "/i" ||
+			page.url.pathname.startsWith("/i/"),
+	);
+
 	// Reactively sync i18n state whenever URL lang param changes
 	$effect(() => {
 		const urlLang = page.params?.lang;
@@ -84,19 +91,25 @@
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </svelte:head>
 
-<SEO />
+{#if !isTutorial}
+	<SEO />
+{/if}
 
-<div
-	class="root-container"
-	dir={(supportedLanguages.find((l) => l.code === i18n.lang)?.dir as
-		| "ltr"
-		| "rtl") || "ltr"}
->
+{#if isTutorial}
 	{@render children()}
-	{#if !zen.active}
-		<Footer />
-	{/if}
-</div>
+{:else}
+	<div
+		class="root-container"
+		dir={(supportedLanguages.find((l) => l.code === i18n.lang)?.dir as
+			| "ltr"
+			| "rtl") || "ltr"}
+	>
+		{@render children()}
+		{#if !zen.active}
+			<Footer />
+		{/if}
+	</div>
+{/if}
 
 <ExternalLinkModal />
 

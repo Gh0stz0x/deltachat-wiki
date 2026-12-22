@@ -8,6 +8,13 @@ const prerenderEntries = [
 	'*',
 	...supportedLangCodes.map(code => `/${code}`),
 	...supportedLangCodes.map(code => `/${code}/docs/directory/contribute`),
+	'/tutorial',
+	'/tutorial/university',
+	'/tutorial/start',
+	'/tutorial/start/configurator',
+	'/tutorial/maker',
+	'/i',
+	'/i/create',
 	'/sitemap.xml',
 	'/llms-full.txt'
 ];
