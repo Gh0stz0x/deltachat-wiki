@@ -33,10 +33,14 @@
 		busy = true;
 		const direction = Math.sign(next - index) * (isRtl ? -1 : 1);
 		const animate = matchMedia("(prefers-reduced-motion: no-preference)").matches && slide;
-		if (animate) await animateSlide(slide, direction, false).finished.catch(() => {});
+		// The exit animation keeps the slide hidden (fill: forwards); cancel it once the
+		// next slide is rendered, otherwise a reused <section> stays invisible.
+		const exit = animate ? animateSlide(slide, direction, false) : undefined;
+		await exit?.finished.catch(() => {});
 		index = next;
 		copied = false;
 		await tick();
+		exit?.cancel();
 		if (animate && slide) animateSlide(slide, direction, true);
 		headingEl?.focus({ preventScroll: true });
 		busy = false;
