@@ -13,5 +13,5 @@ category: Серверы
 Нам известно о трех проектах альтернативных реализаций, находящихся в разработке:
 
 - **[Mox](https://github.com/mjl-/mox)**: почтовый сервер на Golang. Ведется работа по поддержке всех функций и настроек, необходимых для работы в качестве реле chatmail.
-- **[Madmail](https://github.com/omidz4t/madmail)**: экспериментальный форк почтового сервера [Maddy](https://maddy.email/), оптимизированный для развертывания в качестве chatmail. Предоставляет решение в виде одного бинарного файла.
+- **[Madmail](https://github.com/themadorg/madmail)**: ретранслятор Chatmail для Delta Chat в одном исполняемом файле. Madmail v2 полностью переписан на Rust.
 - **[Chatmail Cookbook](https://github.com/feld/chatmail-cookbook)**: Chef Cookbook для реализации сервера-реле. Поддерживает FreeBSD и использует DNS-01 для валидации сертификатов.

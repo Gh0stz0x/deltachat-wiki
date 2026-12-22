@@ -1,28 +1,25 @@
 ---
 title: Introduction to Madmail
-description: Overview of the Madmail project, a fork of Maddy optimized for Delta Chat.
+description: "Madmail v2 is a single-binary Chatmail relay for Delta Chat, rewritten in Rust."
 category: Servers
 ---
 
 # Madmail
 
-**Madmail** is a specialized fork of the [Maddy Mail Server](https://maddy.email/), specifically optimized to serve as a high-performance, easy-to-deploy **Chatmail** server for Delta Chat.
+**Madmail v2** is a complete Rust rewrite of Madmail, a Chatmail relay for Delta Chat. It handles message delivery, storage, and federation in a single binary.
 
-Unlike the standard Chatmail relay (which uses a combination of Postfix, Dovecot, and Python scripts), Madmail provides a **single-binary solution** that integrates all necessary components.
+**Madmail v1** was a Go fork of the [Maddy Mail Server](https://maddy.email/). The original implementation is available on the [v1 branch](https://github.com/themadorg/madmail/tree/v1).
 
 ## Key Features
 
-- **Single Binary**: No need to manage separate Dovecot, Postfix, and Nginx installations.
-- **Auto-Registration**: "Just-in-time" account creation during the first login.
-- **Integrated TURN**: Built-in support for WebRTC calls.
-- **Shadowsocks Proxy**: Integrated restricted proxy for improved connectivity.
-- **No Log Policy**: Deeply integrated privacy mechanisms to minimize metadata storage.
-- **PGP-Only Policy**: Optional enforcement of end-to-end encryption for all incoming/outgoing mail.
-
-## Why Madmail?
-
-Madmail is designed for users who want a **"batteries-included"** server that is extremely easy to install and maintain, especially on resources-limited hardware like Raspberry Pi or small VPS instances.
+- **SMTP and IMAP** for sending and receiving mail in one process.
+- **PGP-only policy** to reject unencrypted mail.
+- **Just-in-time registration** to create accounts on first authentication when enabled.
+- **HTTP federation with SMTP fallback** for delivery between relays.
+- **Integrated services** include TURN for calls, TLS certificate management, and an administration API.
 
 ## Resources
-- [GitHub Repository](https://github.com/themadorg/madmail)
-- [Releases & Binaries](https://github.com/themadorg/madmail/releases)
+
+- [User guide](https://github.com/themadorg/madmail/tree/main/docs/project/user-guide)
+- [Releases](https://github.com/themadorg/madmail/releases)
+- [Source code](https://github.com/themadorg/madmail)

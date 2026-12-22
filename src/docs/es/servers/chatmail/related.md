@@ -13,5 +13,5 @@ Puedes consultar la [etiqueta 'chatmail' en el foro support.delta.chat](https://
 Conocemos tres esfuerzos de implementación alternativa en curso:
 
 - **[Mox](https://github.com/mjl-/mox)**: Un servidor de correo en Golang. Se está trabajando en el soporte de todas las características y ajustes de configuración necesarios para funcionar como un relay de chatmail.
-- **[Madmail](https://github.com/omidz4t/madmail)**: Un fork experimental del [Servidor de Correo Maddy](https://maddy.email/) optimizado para despliegues de chatmail. Proporciona una solución de binario único.
+- **[Madmail](https://github.com/themadorg/madmail)**: Un relé Chatmail para Delta Chat en un único binario. Madmail v2 es una reescritura completa en Rust.
 - **[Chatmail Cookbook](https://github.com/feld/chatmail-cookbook)**: Un Chef Cookbook para implementar un servidor relay. Soporta FreeBSD y utiliza DNS-01 para la validación de certificados.

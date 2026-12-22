@@ -1,28 +1,25 @@
 ---
 title: Introducción a Madmail
-description: Resumen del proyecto Madmail, un fork de Maddy optimizado para Delta Chat.
-category: Servidores
+description: "Madmail v2 es un relé Chatmail para Delta Chat reescrito en Rust y distribuido como un único binario."
+category: Servers
 ---
 
 # Madmail
 
-**Madmail** es un fork especializado del [Servidor de Correo Maddy](https://maddy.email/), optimizado específicamente para servir como un servidor **Chatmail** de alto rendimiento y fácil de desplegar para Delta Chat.
+**Madmail v2** es una reescritura completa en Rust de Madmail, un relé Chatmail para Delta Chat. Gestiona la entrega, el almacenamiento y la federación en un único binario.
 
-A diferencia del relay estándar de Chatmail (que utiliza una combinación de Postfix, Dovecot y scripts de Python), Madmail proporciona una **solución de binario único** que integra todos los componentes necesarios.
+**Madmail v1** era un fork en Go del [servidor de correo Maddy](https://maddy.email/). La implementación original está disponible en la [rama v1](https://github.com/themadorg/madmail/tree/v1).
 
-## Características clave
+## Funciones principales
 
-- **Binario único**: No es necesario gestionar instalaciones separadas de Dovecot, Postfix y Nginx.
-- **Auto-registro**: Creación de cuentas "justo a tiempo" (just-in-time) durante el primer inicio de sesión.
-- **TURN integrado**: Soporte integrado para llamadas WebRTC.
-- **Proxy Shadowsocks**: Proxy restringido integrado para una mejor conectividad.
-- **Política de No Registros**: Mecanismos de privacidad profundamente integrados para minimizar el almacenamiento de metadatos.
-- **Política de solo PGP**: Aplicación opcional del cifrado de extremo a extremo para todo el correo entrante y saliente.
-
-## ¿Por qué Madmail?
-
-Madmail está diseñado para usuarios que desean un servidor **"todo incluido"** que sea extremadamente fácil de instalar y mantener, especialmente en hardware con recursos limitados como Raspberry Pi o pequeñas instancias de VPS.
+- **SMTP e IMAP** para enviar y recibir correo en un solo proceso.
+- **Política de solo PGP** para rechazar correo sin cifrar.
+- **Registro bajo demanda** al autenticarse por primera vez, si está habilitado.
+- **Federación por HTTP con SMTP como respaldo** para la entrega entre relés.
+- **Servicios integrados** como TURN para llamadas, gestión de certificados TLS y una API de administración.
 
 ## Recursos
-- [Repositorio en GitHub](https://github.com/themadorg/madmail)
-- [Lanzamientos y Binarios](https://github.com/themadorg/madmail/releases)
+
+- [Guía de usuario](https://github.com/themadorg/madmail/tree/main/docs/project/user-guide)
+- [Versiones](https://github.com/themadorg/madmail/releases)
+- [Código fuente](https://github.com/themadorg/madmail)
