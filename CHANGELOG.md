@@ -1,3 +1,10 @@
+## [1.12.0](https://github.com/themadorg/deltachat-wiki/compare/v1.11.0...v1.12.0) (2026-12-22)
+
+- fix(i18n): update chatmail and madmail server docs ([760a25d](https://github.com/themadorg/deltachat-wiki/commit/760a25d688684cca41c26e04e25c79e3d7c86881))
+- fix(ui): keep guide slides visible after slide transition ([7913883](https://github.com/themadorg/deltachat-wiki/commit/7913883cf92c3c8670e864edc5a75262732a72f6))
+- feat: add invite guide creator with shareable /i guide links ([bfd5f4c](https://github.com/themadorg/deltachat-wiki/commit/bfd5f4c69b6d63e0823d9e91ff417f40d5da2248))
+- feat: add Delta Chat University interactive lessons under /tutorial ([a94d3ad](https://github.com/themadorg/deltachat-wiki/commit/a94d3add98b566a7c43b206a88ec4bc84cf863a4))
+
 ## [1.11.0](https://github.com/themadorg/deltachat-wiki/compare/v1.10.1...v1.11.0) (2026-12-20)
 
 - feat(i18n): add complete Italian translation for UI and documentation ([4593e98](https://github.com/themadorg/deltachat-wiki/commit/4593e987e4a9e9525a2787245edd538d5bf99352))
