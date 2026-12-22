@@ -33,6 +33,10 @@
             <div class="nav-right">
                 <div class="links">
                     <a
+                        href="/tutorial/university"
+                        >{i18n.t("nav_university")}</a
+                    >
+                    <a
                         href="/{i18n.lang}"
                         class:active={page.url.pathname === `/${i18n.lang}`}
                         >{i18n.t("nav_home")}</a
