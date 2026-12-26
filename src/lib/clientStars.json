@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "wiki": {
     "sha": "ce1c672c5cf588c6f6bbe041b29ab11c44e468e5",
     "committed": "2026-12-22T22:28:00Z",
@@ -12,8 +12,8 @@
     "ArcaneChat/android": 416,
     "deltachat/dc40": 8,
     "meutraa/dd": 0,
-    "deltachat/deltachat-android": 1922,
-    "deltachat/deltachat-desktop": 1668,
+    "deltachat/deltachat-android": 1925,
+    "deltachat/deltachat-desktop": 1669,
     "deltachat/deltachat-ios": 470,
     "aylen384/deltacat": 1,
     "Deluxo/deltachat-gtk": 0,
@@ -70,14 +70,14 @@
       "committed": "2026-12-24T14:01:46Z",
       "sha": "3abf3836b26cdb6e99328ad0fb428aa5bfe39836",
       "released": "2026-12-24T12:08:42Z",
-      "stars": 1922
+      "stars": 1925
     },
     "delta-chat-desktop": {
       "pushed": "2026-12-23T20:18:54Z",
       "committed": "2026-12-23T20:18:51Z",
       "sha": "c8841fbb2f08b4dc3db8c1b48d6879e6ab97cbcf",
       "released": "2026-12-23T13:21:59Z",
-      "stars": 1668
+      "stars": 1669
     },
     "delta-chat-ios": {
       "pushed": "2026-12-24T15:43:46Z",
@@ -104,23 +104,23 @@
       "stars": 0
     },
     "deltagram": {
-      "pushed": "2026-12-22T00:18:31Z",
-      "committed": "2026-12-22T00:18:30Z",
-      "sha": "f1b9c2b0f663be74fe2167a7797187f163471260",
-      "released": "2026-12-21T18:21:55Z",
+      "pushed": "2026-12-26T09:02:22Z",
+      "committed": "2026-12-26T09:02:21Z",
+      "sha": "bbdbd8feac9aa1c7e3529c023100c66888d46f2a",
+      "released": "2026-12-26T09:01:36Z",
       "stars": 5
     },
     "deltatouch": {
       "pushed": "2026-12-21T15:58:25+01:00",
       "committed": "2026-12-21T15:58:25+01:00",
       "sha": "7b06c2991d8e4224b99eef08dca6e4e219fc37bf",
-      "released": "2026-12-22T13:27:57+01:00",
+      "released": "2026-12-25T11:49:07+01:00",
       "stars": 41
     },
     "digues": {
-      "pushed": "2026-12-25T10:08:44Z",
-      "committed": "2026-12-25T10:08:41Z",
-      "sha": "81f81ca1318aa65b21c44a0015693342a82036f7",
+      "pushed": "2026-12-26T09:46:06Z",
+      "committed": "2026-12-26T09:00:27Z",
+      "sha": "6f6edbc32e7c0b71f3118bd017af2e36c50dfd82",
       "released": "2026-12-16T12:18:41Z",
       "stars": 2
     },
@@ -175,9 +175,9 @@
       "stars": 70
     },
     "piirit": {
-      "pushed": "2026-12-25T10:00:55Z",
-      "committed": "2026-12-25T09:59:59Z",
-      "sha": "15d17d025eab344ef6e84c0ad3c13fbf70684260",
+      "pushed": "2026-12-26T09:53:39Z",
+      "committed": "2026-12-26T08:55:37Z",
+      "sha": "fb6ca5a1fae0ce861c6b6c0d06ad31247b57f8d2",
       "released": "2026-12-22T08:13:46Z",
       "stars": 8
     },
@@ -189,16 +189,16 @@
       "stars": 0
     },
     "slothfulchat-web": {
-      "pushed": "2026-12-25T07:39:31Z",
+      "pushed": "2026-12-26T06:55:36Z",
       "committed": "2026-12-25T07:39:30Z",
       "sha": "7c05636b45d6915f7f58a10e1b3b559f74ac8c2c",
       "released": "2026-08-15T13:13:44Z",
       "stars": 8
     },
     "velta": {
-      "pushed": "2026-12-25T09:26:07Z",
-      "committed": "2026-12-25T07:45:35Z",
-      "sha": "6b1bff2c0d2f4edbc1f95b6172bb9f9331ea329b",
+      "pushed": "2026-12-26T08:02:39Z",
+      "committed": "2026-12-26T08:02:33Z",
+      "sha": "ac1f3fd06c8ca12f5439a267489aea8383aa11c5",
       "released": "2026-12-18T03:09:44Z",
       "stars": 13
     },
